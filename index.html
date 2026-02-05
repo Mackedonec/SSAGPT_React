@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css" />
+    <title>SSA React + JS lessons</title>
+  </head>
+  <body>
+    <main class="main">
+      <ul class="link_box">
+        <li class="link_item active">Sprint1</li>
+        <li class="link_item">Sprint2</li>
+        <li class="link_item">Sprint3</li>
+        <li class="link_item">Sprint4</li>
+        <li class="link_item">Sprint5</li>
+        <li class="link_item">Sprint6</li>
+        <li class="link_item">Sprint7</li>
+        <li class="link_item">Sprint8</li>
+        <li class="link_item">Sprint9</li>
+        <li class="link_item">Sprint10</li>
+        <li class="link_item">Sprint11</li>
+        <li class="link_item">Sprint12</li>
+        <li class="link_item">Sprint13</li>
+        <li class="link_item">Sprint14</li>
+        <li class="link_item">Sprint15</li>
+      </ul>
+      <div class="content_box">
+        <div class="content_item active">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content">
+                <h2 class="h1">JavaScript: типи даних та масиви</h2>
+
+                <p>
+                  Ця сторінка — навчальна шпаргалка з JavaScript. Вона створена
+                  для повторення базових тем перед вивченням React.
+                </p>
+
+                <section>
+                  <h2>1. Типи даних у JavaScript</h2>
+
+                  <p>У JavaScript існує 8 основних типів даних.</p>
+
+                  <h3>Примітивні типи</h3>
+                  <ul>
+                    <li><strong>string</strong> — рядки</li>
+                    <li><strong>number</strong> — числа</li>
+                    <li><strong>bigint</strong> — дуже великі цілі числа</li>
+                    <li>
+                      <strong>boolean</strong> — <code>true</code> /
+                      <code>false</code>
+                    </li>
+                    <li><strong>undefined</strong> — значення не присвоєне</li>
+                    <li><strong>null</strong> — навмисно порожнє значення</li>
+                    <li><strong>symbol</strong> — унікальний ідентифікатор</li>
+                  </ul>
+
+                  <pre><code>
+let title = "React";
+let count = 10;
+let isActive = true;
+let data;
+let empty = null;
+      </code></pre>
+
+                  <p>
+                    ⚠️ Важливо: <code>typeof null</code> повертає
+                    <code>"object"</code> — це історична помилка JavaScript.
+                  </p>
+
+                  <h3>Непримітивний тип</h3>
+                  <p><strong>object</strong> — обʼєкти, масиви, функції.</p>
+
+                  <pre><code>
+const user = { name: "Viktor", age: 25 };
+const numbers = [1, 2, 3];
+      </code></pre>
+                </section>
+
+                <section>
+                  <h2>2. Динамічна (weak) типізація</h2>
+
+                  <p>
+                    JavaScript має динамічну типізацію — тип змінної залежить
+                    від значення.
+                  </p>
+
+                  <pre><code>
+let x;
+
+x = 42;      // number
+x = "42";    // string
+x = true;    // boolean
+      </code></pre>
+
+                  <p>
+                    Це зручно, але може призводити до помилок, якщо не
+                    контролювати типи.
+                  </p>
+                </section>
+
+                <section>
+                  <h2>3. Приведення типів</h2>
+
+                  <h3>Перетворення в String</h3>
+                  <pre><code>
+String(20);    // "20"
+20 + "";       // "20"
+      </code></pre>
+
+                  <h3>Перетворення в Number</h3>
+                  <pre><code>
+Number("20");  // 20
++"20";         // 20
+      </code></pre>
+
+                  <h3>parseInt / parseFloat</h3>
+                  <pre><code>
+parseInt("7.5");     // 7
+parseFloat("7.5");  // 7.5
+parseInt("7px");    // 7
+parseInt("px");     // NaN
+      </code></pre>
+
+                  <h3>NaN та isNaN</h3>
+                  <pre><code>
+isNaN(1);          // false
+isNaN("1");        // false
+isNaN("1a");       // true
+isNaN(undefined);  // true
+      </code></pre>
+
+                  <p>
+                    ⚠️ <code>isNaN(null)</code> повертає <code>false</code>.
+                  </p>
+
+                  <h3>Перетворення в Boolean</h3>
+                  <pre><code>
+Boolean(1);      // true
+Boolean(0);      // false
+Boolean("");     // false
+Boolean("JS");   // true
+
+!!"text";        // true
+!!0;             // false
+      </code></pre>
+
+                  <p>Falsy значення, які потрібно знати:</p>
+                  <ul>
+                    <li>false</li>
+                    <li>0</li>
+                    <li>""</li>
+                    <li>null</li>
+                    <li>undefined</li>
+                    <li>NaN</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2>4. Пріоритет операторів</h2>
+
+                  <pre><code>
+10 - 20 / 5;   // 6
+2 ** 4 * 2;    // 32
+      </code></pre>
+
+                  <p>Дужки змінюють порядок виконання:</p>
+
+                  <pre><code>
+let result = 2 * (4 + 2);
+      </code></pre>
+                </section>
+
+                <section>
+                  <h2>5. Масиви</h2>
+
+                  <h3>Створення масиву</h3>
+                  <pre><code>
+const arr = [];
+const cities = ["Rome", "Lviv", "Warsaw"];
+      </code></pre>
+
+                  <h3>Доступ за індексом</h3>
+                  <pre><code>
+cities[0]; // "Rome"
+cities[1]; // "Lviv"
+      </code></pre>
+
+                  <h3>Зміна та довжина</h3>
+                  <pre><code>
+cities[0] = "Berlin";
+cities.length; // кількість елементів
+      </code></pre>
+                </section>
+
+                <section>
+                  <h2>6. Перебір масивів</h2>
+
+                  <h3>for...of</h3>
+                  <pre><code>
+for (let city of cities) {
+  // робота з city
+}
+      </code></pre>
+
+                  <h3>for</h3>
+                  <pre><code>
+for (let i = 0; i < cities.length; i++) {
+  // робота з cities[i]
+}
+      </code></pre>
+                </section>
+
+                <section>
+                  <h2>7. Методи масивів</h2>
+
+                  <h3>Мутаційні методи</h3>
+                  <pre><code>
+cities.push("Kyiv");
+cities.pop();
+cities.shift();
+cities.unshift("Paris");
+cities.splice(1, 1);
+      </code></pre>
+
+                  <h3>Функціональні методи</h3>
+                  <pre><code>
+cities.map(city => city + " Capital");
+cities.filter(city => city.length < 6);
+
+const numbers = [2, 4, 6, 8];
+numbers.reduce((sum, value) => sum + value, 0);
+      </code></pre>
+
+                  <p>
+                    Саме <strong>map / filter / reduce</strong> — основа роботи
+                    з даними в React.
+                  </p>
+                </section>
+
+                <section>
+                  <h2>8. Висновки</h2>
+
+                  <ul>
+                    <li>JavaScript має слабку динамічну типізацію</li>
+                    <li>Приведення типів потрібно розуміти, а не вгадувати</li>
+                    <li>Масиви — ключова структура для UI</li>
+                    <li>Методи масивів — фундамент React</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content">
+                <h2 class="h1">Практика JavaScript: типи даних та масиви</h2>
+
+                <p>
+                  Нижче наведено три великі комплексні практичні завдання
+                  (міні-проєкти). Вони охоплюють увесь матеріал теми: типи
+                  даних, приведення типів, масиви, методи масивів, роботу з DOM
+                  та BOM.
+                </p>
+
+                <section>
+                  <h3>🧩 Завдання 1. Менеджер міст (Cities Manager)</h3>
+
+                  <p>
+                    <strong>Мета:</strong> реалізувати керування списком міст з
+                    відображенням статистики.
+                  </p>
+
+                  <h4>Інтерфейс</h4>
+                  <ul>
+                    <li>Поле введення назви міста</li>
+                    <li>Кнопка <em>Add city</em></li>
+                    <li>Список міст</li>
+                    <li>Блок зі статистикою</li>
+                  </ul>
+
+                  <h4>Вимоги</h4>
+                  <ul>
+                    <li>Міста зберігаються в масиві рядків</li>
+                    <li>
+                      Значення з input приводити до типу <code>string</code>
+                    </li>
+                    <li>Порожній рядок додавати заборонено</li>
+                    <li>Після додавання поле очищується</li>
+                    <li>Кожне місто має кнопку <em>Delete</em></li>
+                    <li>Видалення реалізувати через <code>splice</code></li>
+                  </ul>
+
+                  <h4>Статистика (відображати в DOM)</h4>
+                  <ul>
+                    <li>Загальна кількість міст</li>
+                    <li>Кількість міст з довжиною назви менше 6 символів</li>
+                    <li>Список усіх міст через кому</li>
+                  </ul>
+
+                  <h4>Що відпрацьовується</h4>
+                  <ul>
+                    <li>Тип <code>string</code></li>
+                    <li>Приведення типів</li>
+                    <li>Масиви</li>
+                    <li>
+                      <code>push</code>, <code>splice</code>,
+                      <code>filter</code>, <code>length</code>
+                    </li>
+                    <li>Робота з DOM</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>🧩 Завдання 2. Аналіз числових даних</h3>
+
+                  <p>
+                    <strong>Мета:</strong> обробка та аналіз числових значень,
+                    введених користувачем.
+                  </p>
+
+                  <h4>Інтерфейс</h4>
+                  <ul>
+                    <li>Поле введення числа</li>
+                    <li>Кнопка <em>Add number</em></li>
+                    <li>Список введених чисел</li>
+                    <li>Блок аналітики</li>
+                  </ul>
+
+                  <h4>Вимоги</h4>
+                  <ul>
+                    <li>Всі значення зберігати в масиві чисел</li>
+                    <li>
+                      Використовувати <code>Number()</code> для приведення типу
+                    </li>
+                    <li>
+                      Якщо значення <code>NaN</code> — показати повідомлення в
+                      DOM
+                    </li>
+                    <li>
+                      <code>null</code>, <code>\"\"</code>,
+                      <code>undefined</code> обробити окремо
+                    </li>
+                    <li>
+                      <strong
+                        >Заборонено використовувати <code>for</code></strong
+                      >
+                    </li>
+                  </ul>
+
+                  <h4>Аналітика (оновлюється після кожної дії)</h4>
+                  <ul>
+                    <li>Кількість чисел</li>
+                    <li>Сума всіх значень</li>
+                    <li>Середнє арифметичне</li>
+                    <li>Масив додатних чисел</li>
+                    <li>Новий масив, де всі числа помножені на 2</li>
+                  </ul>
+
+                  <h4>Що відпрацьовується</h4>
+                  <ul>
+                    <li><code>Number()</code>, <code>isNaN()</code></li>
+                    <li>Truthy / falsy значення</li>
+                    <li>
+                      <code>map</code>, <code>filter</code>, <code>reduce</code>
+                    </li>
+                    <li>Робота з DOM</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>🧩 Завдання 3. Панель стану застосунку</h3>
+
+                  <p>
+                    <strong>Мета:</strong> відображення та керування станом
+                    застосунку через інтерфейс.
+                  </p>
+
+                  <h4>Початкові дані (BOM)</h4>
+                  <ul>
+                    <li>Ширина та висота вікна браузера</li>
+                    <li>Поточний час</li>
+                  </ul>
+
+                  <h4>Кнопки керування</h4>
+                  <ul>
+                    <li>
+                      <em>Add random number</em> — додає випадкове число (0–100)
+                    </li>
+                    <li><em>Clear data</em> — очищає масив</li>
+                  </ul>
+
+                  <h4>Панель стану (DOM)</h4>
+                  <ul>
+                    <li>Кількість елементів</li>
+                    <li>Мінімальне та максимальне значення</li>
+                    <li>Сума всіх чисел</li>
+                    <li>Булевий прапорець <code>isEmpty</code></li>
+                  </ul>
+
+                  <h4>Логічні умови</h4>
+                  <ul>
+                    <li><code>isEmpty === true</code>, якщо масив порожній</li>
+                    <li>Всі обчислення виконувати через методи масивів</li>
+                    <li>При зміні розміру вікна оновлювати інформацію</li>
+                  </ul>
+
+                  <h4>Що відпрацьовується</h4>
+                  <ul>
+                    <li>Тип <code>boolean</code></li>
+                    <li>Оператори порівняння</li>
+                    <li><code>Math</code></li>
+                    <li><code>reduce</code></li>
+                    <li>BOM та DOM</li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a
+                    href="https://mackedonec.github.io/Sprint1/"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>
