@@ -437,17 +437,550 @@ numbers.reduce((sum, value) => sum + value, 0);
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">Object-Oriented Design (OOD)</h2>
+                  <p>
+                    Object-Oriented Design — це підхід до проєктування коду,
+                    який допомагає створювати масштабовані, зрозумілі та
+                    підтримувані застосунки. Для React це критично важливо, бо
+                    компоненти — це теж обʼєкти з відповідальністю.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Coupling та Cohesion</h3>
+
+                  <h4>Coupling (звʼязність)</h4>
+                  <p>
+                    Coupling показує, наскільки сильно один модуль залежить від
+                    іншого. Чим менше модуль знає про внутрішню реалізацію інших
+                    — тим краще.
+                  </p>
+
+                  <ul>
+                    <li>
+                      <strong>Low Coupling</strong> — модулі слабко повʼязані
+                      (ідеально)
+                    </li>
+                    <li>
+                      <strong>High Coupling</strong> — модулі тісно повʼязані
+                      (погано)
+                    </li>
+                  </ul>
+
+                  <pre><code>
+// ❌ High Coupling
+class UserService {
+  constructor() {
+    this.apiUrl = "https://example.com/api/users";
+  }
+
+  getUsers() {
+    // Жорстка привʼязка до конкретного API
+    fetch(this.apiUrl).then();
+  }
+}
+
+// ✅ Low Coupling
+class ApiClient {
+  fetchData(url) {
+    return fetch(url);
+  }
+}
+
+class UserService {
+  constructor(apiClient) {
+    this.apiClient = apiClient;
+  }
+
+  getUsers() {
+    // UserService не знає, як саме працює API
+    this.apiClient.fetchData("/users");
+  }
+}
+    </code></pre>
+
+                  <h4>Cohesion (згуртованість)</h4>
+                  <p>
+                    Cohesion показує, наскільки методи класу повʼязані між собою
+                    логічно. Один клас — одна відповідальність.
+                  </p>
+
+                  <pre><code>
+// ❌ Low Cohesion
+class Editor {
+  editText() {}
+  printBook() {}
+  sendEmails() {}
+}
+
+// ✅ High Cohesion
+class TextEditor {
+  editText() {}
+  formatText() {}
+  saveDraft() {}
+}
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Composition</h3>
+                  <p>
+                    Composition — це коли один обʼєкт містить інший і не може
+                    існувати без нього. У React це схоже на вкладені компоненти.
+                  </p>
+
+                  <pre><code>
+class Engine {
+  start() {
+    console.log("Engine started");
+  }
+}
+
+class Car {
+  constructor() {
+    // Двигун є частиною машини
+    this.engine = new Engine();
+  }
+
+  drive() {
+    this.engine.start();
+    console.log("Car is driving");
+  }
+}
+
+const car = new Car();
+car.drive();
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Aggregation</h3>
+                  <p>
+                    Aggregation — слабший звʼязок. Обʼєкти можуть існувати
+                    незалежно.
+                  </p>
+
+                  <pre><code>
+class Book {
+  constructor(title) {
+    this.title = title;
+  }
+}
+
+class Library {
+  constructor() {
+    this.books = [];
+  }
+
+  addBook(book) {
+    this.books.push(book);
+  }
+}
+
+const book1 = new Book("Clean Code");
+const library = new Library();
+
+library.addBook(book1);
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Interfaces та Generics (концептуально)</h3>
+                  <p>
+                    В JavaScript немає інтерфейсів, але ми можемо мислити
+                    інтерфейсами — домовленостями про методи.
+                  </p>
+
+                  <pre><code>
+// Псевдо-інтерфейс через домовленість
+class PaymentService {
+  pay(amount) {
+    throw new Error("Method must be implemented");
+  }
+}
+
+class PayPalPayment extends PaymentService {
+  pay(amount) {
+    console.log(`Paid ${amount} via PayPal`);
+  }
+}
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Modularity</h3>
+                  <p>
+                    Модульність — поділ коду на незалежні файли. Це фундамент
+                    React і сучасного JS.
+                  </p>
+
+                  <pre><code>
+// greeting.js
+export function sayHi(name) {
+  console.log(`Hello, ${name}`);
+}
+
+// main.js
+import { sayHi } from "./greeting.js";
+sayHi("Peter");
+    </code></pre>
+                </section>
+                <section>
+                  <h2 class="h1">Object-Oriented Programming (OOP)</h2>
+                  <p>
+                    OOP — це стиль програмування, який допомагає описувати
+                    реальний світ за допомогою обʼєктів. У React це напряму
+                    впливає на логіку компонентів, сервісів та бізнес-логіки.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Inheritance (Наслідування)</h3>
+
+                  <pre><code>
+class Vehicle {
+  constructor(kind) {
+    this.kind = kind;
+  }
+
+  drive() {
+    console.log(`${this.kind} is driving`);
+  }
+}
+
+class Car extends Vehicle {
+  carryPassengers() {
+    console.log(`${this.kind} carries passengers`);
+  }
+}
+
+const car = new Car("Minivan");
+car.drive();
+car.carryPassengers();
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>super та перевизначення методів</h3>
+
+                  <pre><code>
+class Vehicle {
+  drive() {
+    console.log("Vehicle is driving");
+  }
+}
+
+class Car extends Vehicle {
+  drive() {
+    // Виклик методу батьківського класу
+    super.drive();
+    console.log("Car drives fast");
+  }
+}
+
+const car = new Car();
+car.drive();
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Prototypal Inheritance</h3>
+                  <p>
+                    До ES6 JavaScript використовував прототипи напряму. Важливо
+                    розуміти це для глибшого розуміння мови.
+                  </p>
+
+                  <pre><code>
+function Animal(name) {
+  this.name = name;
+}
+
+Animal.prototype.sayHi = function () {
+  console.log(this.name);
+};
+
+function Dog(name) {
+  Animal.call(this, name);
+}
+
+// Наслідування прототипу
+Dog.prototype = Object.create(Animal.prototype);
+
+const dog = new Dog("Buddy");
+dog.sayHi();
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Polymorphism</h3>
+
+                  <pre><code>
+class Shape {
+  draw() {
+    console.log("Drawing shape");
+  }
+}
+
+class Circle extends Shape {
+  draw() {
+    console.log("Drawing circle");
+  }
+}
+
+const shapes = [new Shape(), new Circle()];
+
+shapes.forEach(shape => shape.draw());
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Encapsulation</h3>
+
+                  <h4>Через замикання</h4>
+                  <pre><code>
+class Counter {
+  constructor() {
+    let value = 0; // приватна змінна
+
+    this.increment = function () {
+      value++;
+      return value;
+    };
+  }
+}
+
+const counter = new Counter();
+counter.increment();
+    </code></pre>
+
+                  <h4>Через private fields</h4>
+                  <pre><code>
+class BankAccount {
+  #balance = 0; // приватне поле
+
+  deposit(amount) {
+    this.#balance += amount;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
+}
+
+const account = new BankAccount();
+account.deposit(100);
+account.getBalance();
+    </code></pre>
+                </section>
+
+                <section>
+                  <h3>Abstraction</h3>
+                  <p>
+                    Абстракція дозволяє приховати деталі реалізації і показати
+                    лише необхідний інтерфейс.
+                  </p>
+
+                  <pre><code>
+class AuthService {
+  login() {
+    this.validate();
+    this.sendRequest();
+  }
+
+  validate() {
+    console.log("Validation");
+  }
+
+  sendRequest() {
+    console.log("Request sent");
+  }
+}
+
+const auth = new AuthService();
+auth.login();
+    </code></pre>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання 1 — Менеджер користувачів (OOP +
+                    Cohesion)
+                  </h2>
+
+                  <p>
+                    Реалізуй менеджер користувачів з використанням класів,
+                    інкапсуляції та роботи з DOM.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити клас <code>User</code> з властивостями
+                      <code>name</code> та <code>age</code>
+                    </li>
+                    <li>
+                      Створити клас <code>UserManager</code>, який:
+                      <ul>
+                        <li>зберігає масив користувачів</li>
+                        <li>додає нового користувача</li>
+                        <li>видаляє користувача</li>
+                        <li>підраховує статистику</li>
+                      </ul>
+                    </li>
+                    <li>
+                      Використовувати інкапсуляцію (приватні поля або замикання)
+                    </li>
+                    <li>
+                      Заборонити додавання користувачів з однаковими іменами
+                    </li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Input для імені</li>
+                    <li>Input для віку</li>
+                    <li>Кнопка "Add user"</li>
+                    <li>Список користувачів з кнопкою "Delete"</li>
+                  </ul>
+
+                  <h3>Статистика (DOM)</h3>
+                  <ul>
+                    <li>Загальна кількість користувачів</li>
+                    <li>Середній вік</li>
+                    <li>Список користувачів старших за 18</li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено використовувати <code>console.log</code> для
+                    результатів
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання 2 — Система платежів (Polymorphism +
+                    Abstraction)
+                  </h2>
+
+                  <p>
+                    Створи систему обробки платежів з використанням поліморфізму
+                    та абстракції.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити базовий клас <code>Payment</code> з методом
+                      <code>pay(amount)</code>
+                    </li>
+                    <li>
+                      Створити мінімум 2 спадкоємці:
+                      <ul>
+                        <li><code>CardPayment</code></li>
+                        <li><code>PayPalPayment</code></li>
+                      </ul>
+                    </li>
+                    <li>
+                      Кожен тип платежу має власну реалізацію <code>pay</code>
+                    </li>
+                    <li>Використати поліморфізм при обробці платежу</li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Select з вибором типу платежу</li>
+                    <li>Input для суми</li>
+                    <li>Кнопка "Pay"</li>
+                  </ul>
+
+                  <h3>Результат (DOM)</h3>
+                  <ul>
+                    <li>Повідомлення про успішну оплату</li>
+                    <li>Тип платежу</li>
+                    <li>Сума</li>
+                  </ul>
+
+                  <p class="note">
+                    💡 Клас, який працює з UI, не повинен знати деталі
+                    реалізації платежу
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання 3 — Аналітика випадкових даних
+                    (Composition + BOM)
+                  </h2>
+
+                  <p>
+                    Реалізуй систему збору та аналізу випадкових чисел з
+                    використанням композиції та BOM.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити клас <code>RandomNumberService</code>, який
+                      генерує числа
+                    </li>
+                    <li>
+                      Створити клас <code>Statistics</code>, який:
+                      <ul>
+                        <li>рахує мінімум</li>
+                        <li>максимум</li>
+                        <li>суму</li>
+                      </ul>
+                    </li>
+                    <li>
+                      Головний клас повинен використовувати ці сервіси
+                      (composition)
+                    </li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Кнопка "Add random number"</li>
+                    <li>Кнопка "Clear"</li>
+                  </ul>
+
+                  <h3>Аналітика (DOM)</h3>
+                  <ul>
+                    <li>Кількість чисел</li>
+                    <li>Мінімальне число</li>
+                    <li>Максимальне число</li>
+                    <li>Сума чисел</li>
+                  </ul>
+
+                  <h3>BOM</h3>
+                  <ul>
+                    <li>Відображати поточний час (оновлення щосекунди)</li>
+                    <li>Відображати розмір вікна браузера</li>
+                    <li>Оновлювати розміри при <code>resize</code></li>
+                  </ul>
+
+                  <p class="note">
+                    🔥 Всі обчислення — через класи, UI лише відображає
+                    результат
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://mackedonec.github.io/Sprint2/"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
