@@ -990,17 +990,426 @@ auth.login();
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">Asynchronous JavaScript</h2>
+                  <p>
+                    Асинхронність у JavaScript дозволяє виконувати довготривалі
+                    операції (таймери, запити до сервера, роботу з файлами) без
+                    блокування основного потоку виконання. Це критично важливо
+                    для браузера, щоб інтерфейс залишався responsive.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Event Loop (коротко і по суті)</h3>
+                  <p>
+                    JavaScript однопоточний, але асинхронність досягається за
+                    рахунок Event Loop. Синхронний код виконується одразу, а
+                    асинхронні задачі потрапляють у черги (macrotask і
+                    microtask) та виконуються пізніше.
+                  </p>
+
+                  <pre><code>
+console.log("start");
+
+setTimeout(() => {
+  console.log("timeout");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("promise");
+});
+
+console.log("end");
+
+// Порядок виводу:
+// start
+// end
+// promise
+// timeout
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Callbacks</h3>
+                  <p>
+                    Callback — це функція, яка передається як аргумент і
+                    викликається після завершення асинхронної операції.
+                  </p>
+
+                  <pre><code>
+function loadData(callback) {
+  setTimeout(() => {
+    callback("Data loaded");
+  }, 1000);
+}
+
+loadData((result) => {
+  console.log(result);
+});
+  </code></pre>
+
+                  <p>
+                    ❌ Мінус callback-підходу — складна вкладеність (callback
+                    hell).
+                  </p>
+
+                  <pre><code>
+setTimeout(() => {
+  setTimeout(() => {
+    setTimeout(() => {
+      console.log("Callback hell");
+    }, 1000);
+  }, 1000);
+}, 1000);
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Promises</h3>
+                  <p>
+                    Promise — це обʼєкт, який представляє результат асинхронної
+                    операції в майбутньому. Promise може бути в одному з трьох
+                    станів: pending, fulfilled або rejected.
+                  </p>
+
+                  <pre><code>
+const promise = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve("Success");
+  }, 1000);
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>.then(), .catch(), .finally()</h3>
+
+                  <pre><code>
+fetch("/api/data")
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((error) => {
+    console.error("Error:", error);
+  })
+  .finally(() => {
+    console.log("Request finished");
+  });
+  </code></pre>
+
+                  <p>
+                    ✔ .then завжди повертає новий Promise<br />
+                    ✔ .catch ловить помилки з усього ланцюжка<br />
+                    ✔ .finally виконується завжди
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Promise.all та Promise.race</h3>
+
+                  <pre><code>
+const p1 = Promise.resolve(1);
+const p2 = Promise.resolve(2);
+const p3 = Promise.resolve(3);
+
+Promise.all([p1, p2, p3]).then((values) => {
+  console.log(values); // [1, 2, 3]
+});
+
+Promise.race([p1, p2, p3]).then((value) => {
+  console.log(value); // перший виконаний
+});
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Async / Await</h3>
+                  <p>
+                    async/await — це синтаксичний цукор над Promise, який
+                    дозволяє писати асинхронний код як синхронний.
+                  </p>
+
+                  <pre><code>
+async function loadUser() {
+  try {
+    const response = await fetch("/api/user");
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+loadUser();
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Паралельний await</h3>
+
+                  <pre><code>
+async function loadAll() {
+  const [users, posts] = await Promise.all([
+    fetch("/api/users").then(r => r.json()),
+    fetch("/api/posts").then(r => r.json()),
+  ]);
+
+  console.log(users, posts);
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">JavaScript Generators</h2>
+                  <p>
+                    Generator — це функція, яка може призупиняти своє виконання
+                    і відновлювати його пізніше. Вона повертає ітератор.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Базовий генератор</h3>
+
+                  <pre><code>
+function* numbersGenerator() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const gen = numbersGenerator();
+
+console.log(gen.next()); // { value: 1, done: false }
+console.log(gen.next()); // { value: 2, done: false }
+console.log(gen.next()); // { value: 3, done: false }
+console.log(gen.next()); // { value: undefined, done: true }
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>for...of та spread</h3>
+
+                  <pre><code>
+function* letters() {
+  yield "a";
+  yield "b";
+  yield "c";
+}
+
+for (const letter of letters()) {
+  console.log(letter);
+}
+
+const arr = [...letters()];
+console.log(arr); // ["a", "b", "c"]
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>yield*</h3>
+
+                  <pre><code>
+function* inner() {
+  yield 2;
+  yield 3;
+}
+
+function* outer() {
+  yield 1;
+  yield* inner();
+  yield 4;
+}
+
+console.log([...outer()]); // [1, 2, 3, 4]
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Нескінченні генератори</h3>
+
+                  <pre><code>
+function* infiniteCounter() {
+  let i = 0;
+  while (true) {
+    yield i++;
+  }
+}
+
+const counter = infiniteCounter();
+console.log(counter.next().value); // 0
+console.log(counter.next().value); // 1
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Коли використовувати генератори</h3>
+                  <ul>
+                    <li>Лінива ітерація даних</li>
+                    <li>Нескінченні послідовності</li>
+                    <li>Складна покрокова логіка</li>
+                    <li>Контроль потоку виконання</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Підсумок</h3>
+                  <p>
+                    Асинхронність — одна з найважливіших тем у JavaScript.
+                    Promise та async/await — маст-хев для сучасного фронтенду, а
+                    генератори — потужний, але більш нішевий інструмент, який
+                    варто знати для глибокого розуміння мови.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання 1 — Асинхронний менеджер користувачів
+                    (Promise + async/await)
+                  </h2>
+
+                  <p>
+                    Реалізуй менеджер користувачів, який асинхронно отримує,
+                    додає та видаляє користувачів, і відображає результат через
+                    DOM.
+                  </p>
+
+                  <h3>Мета завдання</h3>
+                  <p>
+                    Закріпити роботу з <strong>Promise</strong>,
+                    <strong>async / await</strong>, обробку помилок та оновлення
+                    інтерфейсу без використання <code>console.log</code>.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити клас <code>UserService</code>, який:
+                      <ul>
+                        <li>
+                          асинхронно повертає список користувачів (через
+                          Promise)
+                        </li>
+                        <li>асинхронно додає нового користувача</li>
+                        <li>
+                          імітує затримку сервера через <code>setTimeout</code>
+                        </li>
+                      </ul>
+                    </li>
+                    <li>
+                      Використати <code>async / await</code> для взаємодії з
+                      сервісом
+                    </li>
+                    <li>Обробити помилки через <code>try / catch</code></li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Input для імені користувача</li>
+                    <li>Кнопка <strong>"Load users"</strong></li>
+                    <li>Кнопка <strong>"Add user"</strong></li>
+                    <li>Список користувачів</li>
+                  </ul>
+
+                  <h3>DOM-результат</h3>
+                  <ul>
+                    <li>Стан завантаження (Loading...)</li>
+                    <li>Список користувачів після асинхронного запиту</li>
+                    <li>Повідомлення про помилки</li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено використовувати <code>console.log</code> для
+                    відображення результатів — тільки DOM
+                  </p>
+
+                  <p class="note">
+                    💡 Підказка: імітуй сервер через
+                    <code>new Promise(resolve =&gt; setTimeout(...))</code>
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання 2 — Асинхронна система завантаження даних
+                    (Event Loop + Promise.all)
+                  </h2>
+
+                  <p>
+                    Створи систему, яка паралельно завантажує кілька наборів
+                    даних і відображає результат у DOM.
+                  </p>
+
+                  <h3>Мета завдання</h3>
+                  <p>
+                    Закріпити розуміння <strong>Event Loop</strong>,
+                    <strong>Promise.all</strong>, асинхронних операцій та їх
+                    впливу на UI.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити асинхронні функції:
+                      <ul>
+                        <li>завантаження списку користувачів</li>
+                        <li>завантаження списку платежів</li>
+                        <li>завантаження статистики</li>
+                      </ul>
+                    </li>
+                    <li>
+                      Кожна функція повинна повертати <code>Promise</code> з
+                      різною затримкою
+                    </li>
+                    <li>
+                      Використати <code>Promise.all</code> для паралельного
+                      завантаження
+                    </li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Кнопка <strong>"Load dashboard"</strong></li>
+                    <li>Блок для користувачів</li>
+                    <li>Блок для платежів</li>
+                    <li>Блок для статистики</li>
+                  </ul>
+
+                  <h3>DOM-результат</h3>
+                  <ul>
+                    <li>Загальний статус завантаження</li>
+                    <li>Окремий результат для кожного блоку</li>
+                    <li>Повідомлення у разі помилки хоча б одного Promise</li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено використовувати <code>console.log</code> для
+                    відображення результатів — тільки DOM
+                  </p>
+
+                  <p class="note">
+                    💡 Поясни в коді різницю між послідовним
+                    <code>await</code> і
+                    <code>Promise.all</code>
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a href="https://mackedonec.github.io/Sprint3/" target="_blank" class="link">Рішення</a>
                 </p>
               </div>
             </div>
