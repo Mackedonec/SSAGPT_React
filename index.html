@@ -1932,11 +1932,487 @@ npm run dev
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">React Props</h2>
+                  <p>
+                    <b>Props</b> (properties) — це спосіб передавання даних від
+                    батьківського компонента до дочірнього. Props дозволяють
+                    робити компоненти перевикористовуваними та гнучкими.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Базовий приклад props</h3>
+
+                  <pre><code>
+function Welcome(props) {
+  return &lt;h1&gt;Привіт, {props.name}!&lt;/h1&gt;;
+}
+
+function App() {
+  return &lt;Welcome name="React" /&gt;;
+}
+  </code></pre>
+
+                  <p>
+                    Props передаються як HTML-атрибути, а всередині компонента
+                    доступні через обʼєкт <code>props</code>.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Деструктуризація props</h3>
+
+                  <pre><code>
+function Welcome({ name, age }) {
+  return (
+    &lt;p&gt;
+      Мене звати {name}, мені {age} років
+    &lt;/p&gt;
+  );
+}
+  </code></pre>
+
+                  <p>
+                    ✔ Код коротший і читабельніший<br />
+                    ✔ Найпопулярніший підхід у реальних проєктах
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">React Events</h2>
+                  <p>
+                    Події в React схожі на звичайні DOM-події, але
+                    використовують camelCase та передавання функції, а не рядка.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Обробка подій</h3>
+
+                  <pre><code>
+function App() {
+  function handleClick() {
+    console.log("Кнопка натиснута");
+  }
+
+  return &lt;button onClick={handleClick}&gt;Натисни мене&lt;/button&gt;;
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Передача параметрів у подію</h3>
+
+                  <pre><code>
+&lt;button onClick={() =&gt; handleDelete(id)}&gt;
+  Видалити
+&lt;/button&gt;
+  </code></pre>
+
+                  <p>
+                    ⚠ Не викликайте функцію одразу:
+                    <code>handleDelete(id)</code>
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">React Keys</h2>
+                  <p>
+                    <b>Keys</b> допомагають React правильно оновлювати списки
+                    елементів. Key має бути унікальним та стабільним.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Неправильний приклад (без key)</h3>
+
+                  <pre><code>
+{items.map(item =&gt; (
+  &lt;li&gt;{item.name}&lt;/li&gt;
+))}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Правильний приклад з key</h3>
+
+                  <pre><code>
+{items.map(item =&gt; (
+  &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;
+))}
+  </code></pre>
+
+                  <p>
+                    ❌ Не використовуйте index масиву для динамічних списків
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">React Hooks</h2>
+                  <p>
+                    Hooks — це функції, які дозволяють використовувати state та
+                    життєвий цикл у функціональних компонентах.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>useState</h3>
+
+                  <pre><code>
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Лічильник: {count}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+  </code></pre>
+
+                  <p>
+                    ✔ Можна використовувати кілька useState<br />
+                    ❌ State не обʼєднується автоматично
+                  </p>
+                </section>
+
+                <section>
+                  <h3>useEffect</h3>
+
+                  <pre><code>
+import { useEffect } from "react";
+
+useEffect(() =&gt; {
+  console.log("Компонент змонтовано");
+
+  return () =&gt; {
+    console.log("Компонент буде демонтовано");
+  };
+}, []);
+  </code></pre>
+
+                  <p>
+                    useEffect обʼєднує componentDidMount, componentDidUpdate та
+                    componentWillUnmount.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>useReducer (коротко)</h3>
+
+                  <pre><code>
+function reducer(state, action) {
+  switch (action.type) {
+    case "increment":
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Правила Hooks</h3>
+                  <ul>
+                    <li>Викликайте hooks лише на верхньому рівні компонента</li>
+                    <li>Не використовуйте hooks в умовах або циклах</li>
+                    <li>Hooks працюють тільки у функціональних компонентах</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Підсумок</h2>
+                  <p>
+                    Props — для передачі даних, Events — для взаємодії, Keys —
+                    для списків, Hooks — для state і життєвого циклу. Це основа
+                    сучасного React.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">Завдання: React Props</h2>
+
+                  <div>
+                    <h3>Завдання 1</h3>
+                    <p>
+                      Створи компонент <code>User</code>, який приймає prop
+                      <code>name</code>.
+                    </p>
+                    <ul>
+                      <li>виведи імʼя користувача в JSX</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 2</h3>
+                    <p>
+                      Є компонент <code>Product</code> з props
+                      <code>title</code> та <code>price</code>.
+                    </p>
+                    <ul>
+                      <li>відобрази назву товару та ціну</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 3</h3>
+                    <p>
+                      Передай у компонент <code>Avatar</code> prop
+                      <code>imageUrl</code>.
+                    </p>
+                    <ul>
+                      <li>
+                        використай його в атрибуті <code>src</code> зображення
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 4</h3>
+                    <p>
+                      Створи компонент <code>Message</code> з props
+                      <code>text</code>.
+                    </p>
+                    <ul>
+                      <li>виведи текст всередині <code>&lt;p&gt;</code></li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 5</h3>
+                    <p>Передай числовий prop <code>count</code> у компонент.</p>
+                    <ul>
+                      <li>виведи його значення</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 6</h3>
+                    <p>Використай деструктуризацію props у компоненті.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 7</h3>
+                    <p>Передай булевий prop <code>isActive</code>.</p>
+                    <ul>
+                      <li>умовно виведи текст <code>"Активний"</code></li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 8</h3>
+                    <p>Передай масив рядків через props.</p>
+                    <ul>
+                      <li>відобрази його списком</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 9</h3>
+                    <p>Передай функцію через props.</p>
+                    <ul>
+                      <li>виклич її при кліку на кнопку</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 10</h3>
+                    <p>Спробуй змінити prop всередині компонента.</p>
+                    <ul>
+                      <li>поясни, чому це не працює</li>
+                    </ul>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 class="h1">Завдання: React Events</h2>
+
+                  <div>
+                    <h3>Завдання 1</h3>
+                    <p>Створи кнопку з обробником <code>onClick</code>.</p>
+                    <ul>
+                      <li>виведи повідомлення в консоль</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 2</h3>
+                    <p>Створи input з подією <code>onChange</code>.</p>
+                    <ul>
+                      <li>виводь введений текст</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 3</h3>
+                    <p>Оброби подію <code>onSubmit</code> у формі.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 4</h3>
+                    <p>Передай параметр у функцію-обробник.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 5</h3>
+                    <p>Заборони стандартну поведінку події.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 6</h3>
+                    <p>Оброби <code>onMouseEnter</code> на елементі.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 7</h3>
+                    <p>Створи кнопку, яка змінює текст при кліку.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 8</h3>
+                    <p>Використай подію клавіатури <code>onKeyDown</code>.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 9</h3>
+                    <p>Передай обробник події через props.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 10</h3>
+                    <p>
+                      Поясни різницю між <code>onClick={handleClick}</code> та
+                      <code>onClick={handleClick()}</code>.
+                    </p>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 class="h1">Завдання: React Keys</h2>
+
+                  <div>
+                    <h3>Завдання 1</h3>
+                    <p>Відобрази масив рядків списком без key.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 2</h3>
+                    <p>
+                      Додай унікальний <code>key</code> кожному елементу списку.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 3</h3>
+                    <p>Використай <code>id</code> як key.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 4</h3>
+                    <p>Використай index як key.</p>
+                    <ul>
+                      <li>поясни, чому це погано</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 5</h3>
+                    <p>Додай елемент у середину списку.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 6</h3>
+                    <p>Видали елемент зі списку.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 7</h3>
+                    <p>Заміни порядок елементів у списку.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 8</h3>
+                    <p>Використай вкладені списки з key.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 9</h3>
+                    <p>Зроби список компонентів.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 10</h3>
+                    <p>Поясни, як React використовує key під час ререндеру.</p>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 class="h1">Завдання: React Hooks</h2>
+
+                  <div>
+                    <h3>Завдання 1</h3>
+                    <p>Створи лічильник з <code>useState</code>.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 2</h3>
+                    <p>Додай кнопку зменшення значення.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 3</h3>
+                    <p>Використай кілька <code>useState</code> у компоненті.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 4</h3>
+                    <p>Використай <code>useEffect</code> без залежностей.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 5</h3>
+                    <p>Додай залежність у <code>useEffect</code>.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 6</h3>
+                    <p>Реалізуй cleanup-функцію.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 7</h3>
+                    <p>Спробуй викликати hook в умові.</p>
+                    <ul>
+                      <li>поясни помилку</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 8</h3>
+                    <p>Використай <code>useReducer</code> для лічильника.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 9</h3>
+                    <p>Розділи логіку на кілька <code>useEffect</code>.</p>
+                  </div>
+
+                  <div>
+                    <h3>Завдання 10</h3>
+                    <p>Поясни правила використання hooks.</p>
+                  </div>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
