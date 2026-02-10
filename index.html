@@ -1409,7 +1409,12 @@ console.log(counter.next().value); // 1
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="https://mackedonec.github.io/Sprint3/" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://mackedonec.github.io/Sprint3/"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
@@ -1419,17 +1424,505 @@ console.log(counter.next().value); // 1
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">JSX та перші кроки з React</h2>
+                  <p>
+                    JSX (JavaScript XML) — це синтаксичне розширення JavaScript,
+                    яке дозволяє описувати інтерфейс користувача за допомогою
+                    HTML-подібного синтаксису.
+                  </p>
+                  <p>
+                    Браузер не розуміє JSX напряму. Під час збірки JSX
+                    перетворюється у звичайний JavaScript-код.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Що таке JSX простими словами</h3>
+                  <p>
+                    JSX дозволяє писати розмітку прямо в JavaScript-файлах. Це
+                    робить код компонентів читабельнішим і логічнішим.
+                  </p>
+
+                  <pre><code>
+const element = "Hello React";
+  </code></pre>
+
+                  <p>
+                    У реальному React-проєкті JSX виглядає як HTML, але технічно
+                    це частина JavaScript-коду.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>
+                    Створення чистого React-проєкту через командну стрічку
+                  </h3>
+                  <p>
+                    Для практики JSX зручно почати з Create React App —
+                    офіційного інструменту від команди React.
+                  </p>
+
+                  <pre><code>
+node -v
+
+npx create-react-app my-react-jsx
+
+cd my-react-jsx
+
+npm start
+  </code></pre>
+
+                  <p>
+                    Після запуску dev-сервера застосунок відкриється за адресою
+                    http://localhost:3000
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Мінімальна структура React-проєкту</h3>
+
+                  <pre><code>
+my-react-jsx/
+├── public/
+│   └── index.html
+├── src/
+│   ├── App.js
+│   ├── index.js
+│   └── index.css
+├── package.json
+  </code></pre>
+
+                  <ul>
+                    <li><b>public/index.html</b> — єдиний HTML-файл</li>
+                    <li><b>src/index.js</b> — точка входу React</li>
+                    <li><b>src/App.js</b> — головний компонент</li>
+                    <li><b>src/index.css</b> — глобальні стилі</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Як React рендерить сторінку</h3>
+                  <p>
+                    У файлі index.html є лише один контейнер, в який React
+                    монтує весь застосунок.
+                  </p>
+
+                  <pre><code>
+&lt;div id="root"&gt;&lt;/div&gt;
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>index.js — старт застосунку</h3>
+
+                  <pre><code>
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+const root = ReactDOM.createRoot(
+  document.getElementById("root")
+);
+
+root.render(App());
+  </code></pre>
+
+                  <p>
+                    React рендерить компонент App всередині елемента з id root.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Перший компонент App</h3>
+
+                  <pre><code>
+function App() {
+  return "Мій перший React застосунок";
+}
+
+export default App;
+  </code></pre>
+
+                  <p>
+                    Компонент — це JavaScript-функція, яка повертає опис
+                    інтерфейсу.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Базові правила JSX</h3>
+                  <ul>
+                    <li>Компонент має повертати один кореневий елемент</li>
+                    <li>JSX — це JavaScript, а не HTML</li>
+                    <li>Динамічні значення вставляються через фігурні дужки</li>
+                    <li>Для класів використовується className</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Стилізація React-компонентів</h2>
+                  <p>
+                    React не навʼязує конкретний спосіб стилізації. Можна
+                    використовувати кілька підходів.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>1. Звичайні CSS-файли</h3>
+
+                  <pre><code>
+.title {
+  color: blue;
+}
+  </code></pre>
+
+                  <pre><code>
+import "./App.css";
+  </code></pre>
+
+                  <p>
+                    ✔ Просто<br />
+                    ❌ Стилі глобальні
+                  </p>
+                </section>
+
+                <section>
+                  <h3>2. CSS Modules</h3>
+
+                  <pre><code>
+.title {
+  color: green;
+}
+  </code></pre>
+
+                  <pre><code>
+import styles from "./App.module.css";
+  </code></pre>
+
+                  <p>
+                    ✔ Ізольовані стилі<br />
+                    ✔ Часто використовуються в реальних проєктах
+                  </p>
+                </section>
+
+                <section>
+                  <h3>3. Inline styles</h3>
+
+                  <pre><code>
+const style = {
+  color: "red",
+  fontSize: "24px",
+};
+  </code></pre>
+
+                  <p>
+                    ✔ Підходить для дрібних стилів<br />
+                    ❌ Погано масштабується
+                  </p>
+                </section>
+
+                <section>
+                  <h3>4. Styled Components (коротко)</h3>
+                  <p>
+                    Підхід, при якому стилі описуються через JavaScript. Частіше
+                    використовується у великих SPA.
+                  </p>
+
+                  <p>
+                    ✔ Потужний інструмент<br />
+                    ❌ Потрібна додаткова бібліотека
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Підсумок</h3>
+                  <p>
+                    Для старту з React достатньо зрозуміти JSX, структуру
+                    проєкту та базовий рендер компонентів. Далі ці знання
+                    стануть фундаментом для props, state і hooks.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Коротко про Vite та Next.js</h2>
+                  <p>
+                    Окрім "чистого" React-проєкту існують сучасні інструменти,
+                    які спрощують розробку та покращують продуктивність.
+                    Найпопулярніші з них — Vite та Next.js.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Vite — швидкий інструмент для розробки</h3>
+                  <p>
+                    Vite — це сучасний збирач і dev-сервер, який фокусується на
+                    максимально швидкому старті та оновленні застосунку.
+                  </p>
+
+                  <pre><code>
+npm create vite@latest my-vite-react
+cd my-vite-react
+npm install
+npm run dev
+  </code></pre>
+
+                  <p>Основні особливості Vite:</p>
+
+                  <ul>
+                    <li>Миттєвий запуск dev-сервера</li>
+                    <li>Швидкий Hot Module Replacement</li>
+                    <li>Мінімальна конфігурація</li>
+                    <li>Підходить для SPA</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Next.js — React-фреймворк</h3>
+                  <p>
+                    Next.js — це повноцінний фреймворк поверх React, який
+                    вирішує багато задач "з коробки".
+                  </p>
+
+                  <pre><code>
+npx create-next-app@latest my-next-app
+cd my-next-app
+npm run dev
+  </code></pre>
+
+                  <p>Основні особливості Next.js:</p>
+
+                  <ul>
+                    <li>Файлова маршрутизація</li>
+                    <li>Server Side Rendering</li>
+                    <li>Static Site Generation</li>
+                    <li>Оптимізація зображень та шрифтів</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Різниця між Create React App, Vite та Next.js</h3>
+
+                  <ul>
+                    <li>
+                      <b>Create React App</b> — базовий React без фреймворків,
+                      підходить для навчання JSX та основ.
+                    </li>
+                    <li>
+                      <b>Vite</b> — інструмент для швидкої розробки SPA, часто
+                      використовується у сучасних проєктах.
+                    </li>
+                    <li>
+                      <b>Next.js</b> — фреймворк для великих продуктів, де
+                      важливі SEO, продуктивність і серверний рендеринг.
+                    </li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Умовні приклади використання</h3>
+
+                  <pre><code>
+// React + JSX
+Підходить для навчання та невеликих SPA
+
+// Vite + React
+Підходить для сучасних клієнтських застосунків
+
+// Next.js
+Підходить для сайтів, блогів, маркетингових сторінок, SaaS
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Важливо памʼятати</h3>
+                  <p>
+                    На цьому етапі достатньо розуміти, що Vite та Next.js — це
+                    інструменти навколо React. Вони не замінюють знання JSX і
+                    базового React, а будуються поверх них.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <h2 class="h1">Практика React: JSX та перші компоненти</h2>
+
+                <p>
+                  Нижче наведено одне велике комплексне практичне завдання
+                  (міні-проєкт), яке допоможе закріпити базові знання React.
+                  Завдання охоплює створення першого React-проєкту, роботу з
+                  JSX, компонентами та базову стилізацію.
+                </p>
+
+                <section>
+                  <h3>🧩 Комплексне завдання. Перший React-застосунок</h3>
+
+                  <p>
+                    <strong>Мета:</strong> створити простий React-застосунок,
+                    який складається з кількох компонентів та стилів,
+                    використовуючи лише базові можливості React і JSX.
+                  </p>
+
+                  <h4>Загальна ідея проєкту</h4>
+                  <p>
+                    Застосунок — це проста навчальна сторінка з заголовком,
+                    описом, списком блоків і футером. Увесь інтерфейс розбитий
+                    на окремі React-компоненти.
+                  </p>
+
+                  <h4>Підготовка проєкту</h4>
+                  <ul>
+                    <li>Створи новий React-проєкт через командну стрічку</li>
+                    <li>
+                      Запусти dev-сервер і переконайся, що сторінка
+                      відкривається
+                    </li>
+                    <li>Очисти стартовий шаблон від зайвого коду</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>🔹 Підзавдання 1–5. Базова структура</h3>
+
+                  <h4>1. Кореневий компонент</h4>
+                  <ul>
+                    <li>
+                      Залиш компонент App як головний компонент застосунку
+                    </li>
+                    <li>Він має повертати JSX-розмітку</li>
+                  </ul>
+
+                  <h4>2. Заголовок сторінки</h4>
+                  <ul>
+                    <li>Створи окремий компонент для заголовка</li>
+                    <li>Компонент містить назву застосунку</li>
+                  </ul>
+
+                  <h4>3. Опис застосунку</h4>
+                  <ul>
+                    <li>Створи компонент з текстовим описом</li>
+                    <li>Використовуй звичайний JSX без логіки</li>
+                  </ul>
+
+                  <h4>4. Контейнер</h4>
+                  <ul>
+                    <li>Обʼєднай заголовок і опис у спільний контейнер</li>
+                    <li>Контейнер — це окремий компонент</li>
+                  </ul>
+
+                  <h4>5. Кореневий елемент JSX</h4>
+                  <ul>
+                    <li>
+                      Переконайся, що кожен компонент повертає один кореневий
+                      елемент
+                    </li>
+                    <li>За потреби використовуй обгортку</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>🔹 Підзавдання 6–10. Робота з JSX</h3>
+
+                  <h4>6. JSX-вирази</h4>
+                  <ul>
+                    <li>Використай змінну всередині JSX</li>
+                    <li>Встав значення через фігурні дужки</li>
+                  </ul>
+
+                  <h4>7. Атрибути в JSX</h4>
+                  <ul>
+                    <li>Додай CSS-класи через className</li>
+                    <li>Не використовуй class</li>
+                  </ul>
+
+                  <h4>8. Коментарі в JSX</h4>
+                  <ul>
+                    <li>Додай коментар у JSX-розмітку</li>
+                    <li>Переконайся, що він не ламає рендер</li>
+                  </ul>
+
+                  <h4>9. Статична розмітка</h4>
+                  <ul>
+                    <li>Додай список з кількох пунктів</li>
+                    <li>Використовуй стандартні HTML-теги</li>
+                  </ul>
+
+                  <h4>10. Перевикористання компонентів</h4>
+                  <ul>
+                    <li>Використай один і той самий компонент кілька разів</li>
+                    <li>Зверни увагу на читабельність JSX</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>🔹 Підзавдання 11–15. Стилізація компонентів</h3>
+
+                  <h4>11. Глобальні стилі</h4>
+                  <ul>
+                    <li>Використай загальний CSS-файл</li>
+                    <li>Задай базові стилі для сторінки</li>
+                  </ul>
+
+                  <h4>12. Стилі для компонентів</h4>
+                  <ul>
+                    <li>Додай окремі CSS-класи для різних компонентів</li>
+                    <li>Спробуй уникати конфліктів імен</li>
+                  </ul>
+
+                  <h4>13. CSS Modules (опціонально)</h4>
+                  <ul>
+                    <li>Спробуй підключити CSS Module</li>
+                    <li>Порівняй із звичайним CSS</li>
+                  </ul>
+
+                  <h4>14. Inline стилі</h4>
+                  <ul>
+                    <li>Додай один елемент з inline-стилями</li>
+                    <li>Використай JavaScript-обʼєкт</li>
+                  </ul>
+
+                  <h4>15. Фінальна перевірка</h4>
+                  <ul>
+                    <li>Застосунок рендериться без помилок</li>
+                    <li>Компоненти логічно розділені</li>
+                    <li>JSX читабельний і зрозумілий</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Що відпрацьовується</h3>
+                  <ul>
+                    <li>Створення React-проєкту</li>
+                    <li>JSX-синтаксис</li>
+                    <li>React-компоненти</li>
+                    <li>Структура застосунку</li>
+                    <li>Базова стилізація</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Результат</h3>
+                  <p>
+                    Після виконання цього завдання ти матимеш перший повноцінний
+                    React-застосунок і чітке розуміння, як виглядає робота з JSX
+                    і компонентами.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_4"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
