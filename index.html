@@ -2103,18 +2103,131 @@ useEffect(() =&gt; {
                 </section>
 
                 <section>
-                  <h3>useReducer (коротко)</h3>
+                  <h3>useReducer — детальніше</h3>
+
+                  <p>
+                    <b>useReducer</b> — це hook для керування складним станом.
+                    Його доцільно використовувати тоді, коли:
+                  </p>
+
+                  <ul>
+                    <li>state складається з кількох повʼязаних значень</li>
+                    <li>логіка оновлення складна</li>
+                    <li>наступний стан залежить від попереднього</li>
+                    <li>потрібна структура, схожа на Redux</li>
+                  </ul>
+
+                  <p>Базовий синтаксис:</p>
+
+                  <pre><code>
+const [state, dispatch] = useReducer(reducer, initialState);
+  </code></pre>
+
+                  <p>
+                    <code>reducer</code> — це функція, яка приймає
+                    <code>state</code> та <code>action</code> і повертає новий
+                    state.
+                  </p>
+
+                  <h4>Приклад 1 — Розширений лічильник</h4>
 
                   <pre><code>
 function reducer(state, action) {
   switch (action.type) {
     case "increment":
       return { count: state.count + 1 };
+    case "decrement":
+      return { count: state.count - 1 };
+    case "reset":
+      return { count: 0 };
+    default:
+      return state;
+  }
+}
+
+const initialState = { count: 0 };
+  </code></pre>
+
+                  <p>Виклик dispatch:</p>
+
+                  <pre><code>
+dispatch({ type: "increment" });
+  </code></pre>
+
+                  <p>
+                    ✔ Уся логіка зібрана в одному місці<br />
+                    ✔ Код стає більш передбачуваним
+                  </p>
+
+                  <h4>Приклад 2 — Керування формою</h4>
+
+                  <pre><code>
+function formReducer(state, action) {
+  switch (action.type) {
+    case "updateField":
+      return {
+        ...state,
+        [action.field]: action.value,
+      };
+    case "reset":
+      return initialState;
+    default:
+      return state;
+  }
+}
+
+const initialState = {
+  name: "",
+  email: "",
+};
+  </code></pre>
+
+                  <p>Оновлення конкретного поля:</p>
+
+                  <pre><code>
+dispatch({
+  type: "updateField",
+  field: "name",
+  value: "Viktor",
+});
+  </code></pre>
+
+                  <p>
+                    ✔ Зручно для великих форм<br />
+                    ✔ Легко масштабувати логіку
+                  </p>
+
+                  <h4>Приклад 3 — Список задач (todo)</h4>
+
+                  <pre><code>
+function todoReducer(state, action) {
+  switch (action.type) {
+    case "add":
+      return [...state, action.payload];
+    case "remove":
+      return state.filter((item) => item.id !== action.id);
+    case "toggle":
+      return state.map((item) =>
+        item.id === action.id
+          ? { ...item, completed: !item.completed }
+          : item
+      );
     default:
       return state;
   }
 }
   </code></pre>
+
+                  <p>
+                    Такий підхід добре підходить для складних списків,
+                    бізнес-логіки та великих компонентів.
+                  </p>
+
+                  <p>
+                    🔎 Висновок: якщо <code>useState</code> починає виглядати
+                    громіздко, а логіка оновлення розростається — варто
+                    переходити на <code>useReducer</code>.
+                  </p>
                 </section>
 
                 <section>
@@ -2140,96 +2253,29 @@ function reducer(state, action) {
               <div class="accordion-header">Завдання</div>
               <div class="accordion-content">
                 <section>
-                  <h2 class="h1">Завдання: React Props</h2>
+                  <h2 class="h1">Завдання: React Props (легкий рівень)</h2>
 
                   <div>
-                    <h3>Завдання 1</h3>
+                    <h3>Завдання 1 — Базові props</h3>
                     <p>
                       Створи компонент <code>User</code>, який приймає prop
                       <code>name</code>.
                     </p>
                     <ul>
-                      <li>виведи імʼя користувача в JSX</li>
+                      <li>передай імʼя з батьківського компонента</li>
+                      <li>відобрази його всередині <code>&lt;h2&gt;</code></li>
                     </ul>
                   </div>
 
                   <div>
-                    <h3>Завдання 2</h3>
+                    <h3>Завдання 2 — Деструктуризація</h3>
                     <p>
-                      Є компонент <code>Product</code> з props
+                      Створи компонент <code>Product</code>, який приймає props
                       <code>title</code> та <code>price</code>.
                     </p>
                     <ul>
-                      <li>відобрази назву товару та ціну</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 3</h3>
-                    <p>
-                      Передай у компонент <code>Avatar</code> prop
-                      <code>imageUrl</code>.
-                    </p>
-                    <ul>
-                      <li>
-                        використай його в атрибуті <code>src</code> зображення
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 4</h3>
-                    <p>
-                      Створи компонент <code>Message</code> з props
-                      <code>text</code>.
-                    </p>
-                    <ul>
-                      <li>виведи текст всередині <code>&lt;p&gt;</code></li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 5</h3>
-                    <p>Передай числовий prop <code>count</code> у компонент.</p>
-                    <ul>
-                      <li>виведи його значення</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 6</h3>
-                    <p>Використай деструктуризацію props у компоненті.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 7</h3>
-                    <p>Передай булевий prop <code>isActive</code>.</p>
-                    <ul>
-                      <li>умовно виведи текст <code>"Активний"</code></li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 8</h3>
-                    <p>Передай масив рядків через props.</p>
-                    <ul>
-                      <li>відобрази його списком</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 9</h3>
-                    <p>Передай функцію через props.</p>
-                    <ul>
-                      <li>виклич її при кліку на кнопку</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 10</h3>
-                    <p>Спробуй змінити prop всередині компонента.</p>
-                    <ul>
-                      <li>поясни, чому це не працює</li>
+                      <li>використай деструктуризацію в параметрах функції</li>
+                      <li>відобрази назву товару та його ціну</li>
                     </ul>
                   </div>
                 </section>
@@ -2249,50 +2295,61 @@ function reducer(state, action) {
                     <h3>Завдання 2</h3>
                     <p>Створи input з подією <code>onChange</code>.</p>
                     <ul>
-                      <li>виводь введений текст</li>
+                      <li>зберігай введений текст у state</li>
+                      <li>відображай його під input</li>
                     </ul>
                   </div>
 
                   <div>
                     <h3>Завдання 3</h3>
                     <p>Оброби подію <code>onSubmit</code> у формі.</p>
+                    <ul>
+                      <li>заборони стандартну поведінку</li>
+                      <li>виведи дані форми в консоль</li>
+                    </ul>
                   </div>
 
                   <div>
                     <h3>Завдання 4</h3>
-                    <p>Передай параметр у функцію-обробник.</p>
+                    <p>Передай параметр у функцію-обробник кліку.</p>
                   </div>
 
                   <div>
                     <h3>Завдання 5</h3>
-                    <p>Заборони стандартну поведінку події.</p>
+                    <p>
+                      Оброби <code>onMouseEnter</code> та змінюй колір елемента.
+                    </p>
                   </div>
 
                   <div>
                     <h3>Завдання 6</h3>
-                    <p>Оброби <code>onMouseEnter</code> на елементі.</p>
+                    <p>
+                      Реалізуй кнопку, яка перемикає текст між двома значеннями.
+                    </p>
                   </div>
 
                   <div>
                     <h3>Завдання 7</h3>
-                    <p>Створи кнопку, яка змінює текст при кліку.</p>
+                    <p>Оброби подію клавіатури <code>onKeyDown</code>.</p>
                   </div>
 
                   <div>
                     <h3>Завдання 8</h3>
-                    <p>Використай подію клавіатури <code>onKeyDown</code>.</p>
+                    <p>
+                      Передай обробник події через props у дочірній компонент.
+                    </p>
                   </div>
 
                   <div>
                     <h3>Завдання 9</h3>
-                    <p>Передай обробник події через props.</p>
+                    <p>Створи кнопку видалення елемента зі списку.</p>
                   </div>
 
                   <div>
                     <h3>Завдання 10</h3>
                     <p>
                       Поясни різницю між <code>onClick={handleClick}</code> та
-                      <code>onClick={handleClick()}</code>.
+                      <code>onClick={() =&gt; handleClick()}</code>.
                     </p>
                   </div>
                 </section>
@@ -2302,114 +2359,145 @@ function reducer(state, action) {
 
                   <div>
                     <h3>Завдання 1</h3>
-                    <p>Відобрази масив рядків списком без key.</p>
+                    <p>Відобрази масив обʼєктів списком без key.</p>
                   </div>
 
                   <div>
                     <h3>Завдання 2</h3>
                     <p>
-                      Додай унікальний <code>key</code> кожному елементу списку.
+                      Додай унікальний <code>key</code> використовуючи
+                      <code>id</code>.
                     </p>
                   </div>
 
                   <div>
                     <h3>Завдання 3</h3>
-                    <p>Використай <code>id</code> як key.</p>
+                    <p>Використай index як key.</p>
+                    <ul>
+                      <li>поясни, у яких випадках це допустимо</li>
+                    </ul>
                   </div>
 
                   <div>
                     <h3>Завдання 4</h3>
-                    <p>Використай index як key.</p>
+                    <p>Додай можливість видалення елемента зі списку.</p>
                     <ul>
-                      <li>поясни, чому це погано</li>
+                      <li>перевір, чи коректно працює key</li>
                     </ul>
                   </div>
 
                   <div>
                     <h3>Завдання 5</h3>
-                    <p>Додай елемент у середину списку.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 6</h3>
-                    <p>Видали елемент зі списку.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 7</h3>
-                    <p>Заміни порядок елементів у списку.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 8</h3>
-                    <p>Використай вкладені списки з key.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 9</h3>
-                    <p>Зроби список компонентів.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 10</h3>
-                    <p>Поясни, як React використовує key під час ререндеру.</p>
+                    <p>Зміни порядок елементів у списку.</p>
+                    <ul>
+                      <li>
+                        поясни, як React використовує key під час ререндеру
+                      </li>
+                    </ul>
                   </div>
                 </section>
 
                 <section>
-                  <h2 class="h1">Завдання: React Hooks</h2>
+                  <h2 class="h1">
+                    Завдання: React Hooks (від базового до junior+)
+                  </h2>
 
                   <div>
-                    <h3>Завдання 1</h3>
-                    <p>Створи лічильник з <code>useState</code>.</p>
+                    <h3>Блок 1 — База (1–10)</h3>
+                    <p>
+                      <b>Завдання 1.</b> Створи лічильник з
+                      <code>useState</code>.
+                    </p>
+                    <p><b>Завдання 2.</b> Додай кнопку зменшення значення.</p>
+                    <p><b>Завдання 3.</b> Додай кнопку скидання до 0.</p>
+                    <p>
+                      <b>Завдання 4.</b> Використай два <code>useState</code> в
+                      одному компоненті.
+                    </p>
+                    <p><b>Завдання 5.</b> Зроби toggle (true / false).</p>
+                    <p>
+                      <b>Завдання 6.</b> Зміни state на основі попереднього
+                      значення.
+                    </p>
+                    <p>
+                      <b>Завдання 7.</b> Використай <code>useEffect</code> без
+                      масиву залежностей.
+                    </p>
+                    <p><b>Завдання 8.</b> Додай порожній масив залежностей.</p>
+                    <p>
+                      <b>Завдання 9.</b> Додай залежність у
+                      <code>useEffect</code>.
+                    </p>
+                    <p><b>Завдання 10.</b> Реалізуй cleanup-функцію.</p>
                   </div>
 
                   <div>
-                    <h3>Завдання 2</h3>
-                    <p>Додай кнопку зменшення значення.</p>
+                    <h3>Блок 2 — Середній рівень (11–20)</h3>
+                    <p>
+                      <b>Завдання 11.</b> Зроби таймер з
+                      <code>setInterval</code> і cleanup.
+                    </p>
+                    <p>
+                      <b>Завдання 12.</b> Реалізуй лічильник кліків з логуванням
+                      у useEffect.
+                    </p>
+                    <p><b>Завдання 13.</b> Зроби запит до API в useEffect.</p>
+                    <p><b>Завдання 14.</b> Додай індикатор завантаження.</p>
+                    <p><b>Завдання 15.</b> Оброби помилку запиту.</p>
+                    <p>
+                      <b>Завдання 16.</b> Використай кілька useEffect в одному
+                      компоненті.
+                    </p>
+                    <p>
+                      <b>Завдання 17.</b> Створи простий reducer через
+                      <code>useReducer</code>.
+                    </p>
+                    <p>
+                      <b>Завдання 18.</b> Реалізуй форму з кількома полями через
+                      useState.
+                    </p>
+                    <p><b>Завдання 19.</b> Перепиши форму на useReducer.</p>
+                    <p>
+                      <b>Завдання 20.</b> Забезпеч правильні залежності у
+                      useEffect.
+                    </p>
                   </div>
 
                   <div>
-                    <h3>Завдання 3</h3>
-                    <p>Використай кілька <code>useState</code> у компоненті.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 4</h3>
-                    <p>Використай <code>useEffect</code> без залежностей.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 5</h3>
-                    <p>Додай залежність у <code>useEffect</code>.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 6</h3>
-                    <p>Реалізуй cleanup-функцію.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 7</h3>
-                    <p>Спробуй викликати hook в умові.</p>
-                    <ul>
-                      <li>поясни помилку</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 8</h3>
-                    <p>Використай <code>useReducer</code> для лічильника.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 9</h3>
-                    <p>Розділи логіку на кілька <code>useEffect</code>.</p>
-                  </div>
-
-                  <div>
-                    <h3>Завдання 10</h3>
-                    <p>Поясни правила використання hooks.</p>
+                    <h3>Блок 3 — Junior+ (21–30)</h3>
+                    <p><b>Завдання 21.</b> Створи кастомний hook.</p>
+                    <p>
+                      <b>Завдання 22.</b> Винеси логіку запиту в кастомний hook.
+                    </p>
+                    <p>
+                      <b>Завдання 23.</b> Реалізуй debounce через useEffect.
+                    </p>
+                    <p>
+                      <b>Завдання 24.</b> Реалізуй збереження в localStorage.
+                    </p>
+                    <p>
+                      <b>Завдання 25.</b> Оптимізуй компонент через
+                      <code>useCallback</code>.
+                    </p>
+                    <p>
+                      <b>Завдання 26.</b> Оптимізуй обчислення через
+                      <code>useMemo</code>.
+                    </p>
+                    <p>
+                      <b>Завдання 27.</b> Реалізуй контрольований та
+                      неконтрольований input.
+                    </p>
+                    <p>
+                      <b>Завдання 28.</b> Досліди проблему зайвих ререндерів.
+                    </p>
+                    <p>
+                      <b>Завдання 29.</b> Реалізуй складний reducer з кількома
+                      action.
+                    </p>
+                    <p>
+                      <b>Завдання 30.</b> Поясни правила hooks та типові
+                      помилки.
+                    </p>
                   </div>
                 </section>
               </div>
@@ -2418,7 +2506,7 @@ function reducer(state, action) {
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a href="https://github.com/Mackedonec/sprint_5" target="_blank" class="link">Рішення</a>
                 </p>
               </div>
             </div>
