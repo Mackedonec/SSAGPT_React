@@ -2506,7 +2506,12 @@ function todoReducer(state, action) {
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="https://github.com/Mackedonec/sprint_5" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_5"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
@@ -2516,17 +2521,533 @@ function todoReducer(state, action) {
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">
+                    Валідація форм у React: Zod та React Hook Form
+                  </h2>
+                  <p>
+                    Валідація форм — одна з найважливіших частин будь-якого
+                    застосунку. У сучасних React-проєктах найчастіше
+                    використовують звʼязку
+                    <b>Zod + React Hook Form</b>.
+                  </p>
+                  <p>
+                    React Hook Form відповідає за керування станом форми, а Zod
+                    — за схеми та правила валідації.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Що таке React Hook Form</h3>
+                  <p>
+                    React Hook Form — це бібліотека для роботи з формами без
+                    зайвих ререндерів. Вона працює через hooks і мінімізує
+                    кількість оновлень компонента.
+                  </p>
+                  <ul>
+                    <li>Мінімальні ререндери</li>
+                    <li>Проста інтеграція з TypeScript</li>
+                    <li>Підтримка зовнішніх валідаторів (Zod, Yup тощо)</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Що таке Zod</h3>
+                  <p>
+                    Zod — це бібліотека для створення схем валідації. Вона
+                    дозволяє описати структуру даних та правила перевірки у
+                    декларативному стилі.
+                  </p>
+                  <p>
+                    Zod чудово працює з TypeScript, автоматично виводячи типи з
+                    описаної схеми.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Встановлення бібліотек</h2>
+                  <p>Для роботи потрібно встановити три пакети:</p>
+
+                  <pre><code>
+npm install react-hook-form
+npm install zod
+npm install @hookform/resolvers
+  </code></pre>
+
+                  <p>
+                    @hookform/resolvers потрібен для зʼєднання Zod з React Hook
+                    Form.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Створення першої схеми Zod</h2>
+
+                  <p>Схема описує структуру даних і правила валідації.</p>
+
+                  <pre><code>
+import { z } from "zod";
+
+const userSchema = z.object({
+  name: z.string().min(2, "Name must contain at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  age: z.number().min(18, "You must be at least 18"),
+});
+  </code></pre>
+
+                  <p>
+                    Тут ми описали обʼєкт з трьома полями та правилами
+                    перевірки.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Основні типи в Zod</h3>
+
+                  <pre><code>
+z.string()
+z.number()
+z.boolean()
+z.array()
+z.object()
+z.enum(["admin", "user"])
+  </code></pre>
+
+                  <p>
+                    Кожен тип можна доповнювати методами: min, max, optional,
+                    refine тощо.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Додаткові методи валідації</h3>
+
+                  <pre><code>
+z.string().min(3)
+z.string().max(20)
+z.string().regex(/^[A-Z]/)
+z.string().optional()
+z.string().nullable()
+  </code></pre>
+
+                  <p>Також можна створювати власну логіку через refine().</p>
+
+                  <pre><code>
+z.string().refine(
+  (value) => value.includes("@"),
+  "Must include @ symbol"
+);
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Підключення Zod до React Hook Form</h2>
+
+                  <pre><code>
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const schema = z.object({
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Minimum 6 characters"),
+});
+  </code></pre>
+
+                  <pre><code>
+function MyForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(schema),
+  });
+
+  const onSubmit = (data) => {
+    console.log(data);
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit(onSubmit)}&gt;
+      &lt;input {...register("email")} /&gt;
+      {errors.email && &lt;p&gt;{errors.email.message}&lt;/p&gt;}
+
+      &lt;input type="password" {...register("password")} /&gt;
+      {errors.password && &lt;p&gt;{errors.password.message}&lt;/p&gt;}
+
+      &lt;button type="submit"&gt;Submit&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+  </code></pre>
+
+                  <p>Тепер усі правила беруться зі схеми Zod.</p>
+                </section>
+
+                <section>
+                  <h3>useForm — основні можливості</h3>
+
+                  <ul>
+                    <li><b>register</b> — реєстрація поля</li>
+                    <li><b>handleSubmit</b> — обробник відправки</li>
+                    <li><b>formState.errors</b> — обʼєкт помилок</li>
+                    <li><b>reset</b> — скидання форми</li>
+                    <li><b>watch</b> — відстеження змін</li>
+                    <li><b>setValue</b> — програмна зміна значення</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">TypeScript + Zod (рекомендований підхід)</h2>
+
+                  <p>Zod дозволяє автоматично створити тип з описаної схеми.</p>
+
+                  <pre><code>
+type FormData = z.infer&lt;typeof schema&gt;;
+
+const {
+  register,
+  handleSubmit,
+} = useForm&lt;FormData&gt;({
+  resolver: zodResolver(schema),
+});
+  </code></pre>
+
+                  <p>
+                    Тепер TypeScript повністю контролює структуру даних форми.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Кастомна перевірка пароля</h2>
+
+                  <pre><code>
+const passwordSchema = z
+  .string()
+  .min(8, "Minimum 8 characters")
+  .regex(/[A-Z]/, "Must contain uppercase letter")
+  .regex(/[0-9]/, "Must contain number");
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Порівняння паролів</h2>
+
+                  <pre><code>
+const registerSchema = z
+  .object({
+    password: z.string().min(6),
+    confirmPassword: z.string(),
+  })
+  .refine(
+    (data) => data.password === data.confirmPassword,
+    {
+      message: "Passwords must match",
+      path: ["confirmPassword"],
+    }
+  );
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">defaultValues у React Hook Form</h2>
+
+                  <pre><code>
+useForm({
+  resolver: zodResolver(schema),
+  defaultValues: {
+    email: "",
+    password: "",
+  },
+});
+  </code></pre>
+
+                  <p>defaultValues дозволяє задати початковий стан форми.</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Async валідація</h2>
+
+                  <pre><code>
+const schema = z.object({
+  username: z.string().refine(
+    async (value) => {
+      const response = await fetch("/api/check-user");
+      const data = await response.json();
+      return data.available;
+    },
+    "Username already taken"
+  ),
+});
+  </code></pre>
+
+                  <p>
+                    Для async перевірки потрібно використовувати parseAsync.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Переваги звʼязки Zod + React Hook Form</h2>
+
+                  <ul>
+                    <li>Єдине джерело правди — схема</li>
+                    <li>Повна інтеграція з TypeScript</li>
+                    <li>Менше дублювання коду</li>
+                    <li>Зручна масштабованість</li>
+                    <li>Мінімальні ререндери</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Типовий алгоритм роботи</h2>
+
+                  <ol>
+                    <li>Встановити бібліотеки</li>
+                    <li>Створити Zod schema</li>
+                    <li>Підключити zodResolver</li>
+                    <li>Зареєструвати поля через register</li>
+                    <li>Відобразити errors</li>
+                    <li>Обробити submit</li>
+                  </ol>
+                </section>
+
+                <section>
+                  <h2 class="h1">Підсумок</h2>
+                  <p>
+                    Zod відповідає за правила і структуру даних, React Hook Form
+                    — за стан форми та продуктивність.
+                  </p>
+                  <p>
+                    Разом вони створюють потужний, типобезпечний та
+                    масштабований підхід до роботи з формами у
+                    React-застосунках.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section class="section">
+                  <h2 class="h1">
+                    Практичне завдання — Реєстраційна форма (React Hook Form +
+                    Zod)
+                  </h2>
+
+                  <p>
+                    Реалізуй форму реєстрації користувача з використанням
+                    <strong>React Hook Form</strong> та <strong>Zod</strong>.
+                  </p>
+
+                  <h3>Мета завдання</h3>
+                  <p>
+                    Познайомитися з базовою інтеграцією Zod та React Hook Form,
+                    навчитися створювати schema, підключати resolver та
+                    відображати помилки в UI.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Створити форму з такими полями:
+                      <ul>
+                        <li>Імʼя</li>
+                        <li>Email</li>
+                        <li>Пароль</li>
+                        <li>Підтвердження пароля</li>
+                        <li>Вік</li>
+                      </ul>
+                    </li>
+                    <li>
+                      Створити Zod schema для валідації:
+                      <ul>
+                        <li>Імʼя — мінімум 2 символи</li>
+                        <li>Email — валідний формат</li>
+                        <li>Пароль — мінімум 6 символів</li>
+                        <li>Паролі повинні співпадати</li>
+                        <li>Вік — число, мінімум 18</li>
+                      </ul>
+                    </li>
+                    <li>
+                      Підключити <code>zodResolver</code> до
+                      <code>useForm</code>
+                    </li>
+                    <li>
+                      Відобразити повідомлення про помилки під кожним полем
+                    </li>
+                    <li>
+                      При успішній відправці показати блок з введеними даними
+                      (без використання console.log)
+                    </li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Input для кожного поля</li>
+                    <li>Кнопка <strong>"Register"</strong></li>
+                    <li>Блок для відображення помилок</li>
+                    <li>Блок з результатом після submit</li>
+                  </ul>
+
+                  <h3>DOM-результат</h3>
+                  <ul>
+                    <li>Помилки зʼявляються під конкретним полем</li>
+                    <li>При виправленні помилки повідомлення зникає</li>
+                    <li>
+                      Після успішної валідації показується введена інформація
+                    </li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено використовувати <code>console.log</code> для
+                    перевірки — тільки відображення в інтерфейсі
+                  </p>
+
+                  <p class="note">
+                    💡 Підказка: для перевірки співпадіння паролів використай
+                    метод refine() у Zod
+                  </p>
+
+                  <p class="note">
+                    💡 Підказка: вік потрібно перетворювати в number, інакше Zod
+                    буде отримувати string
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">
+                    Додаткове завдання — Форма створення профілю з умовною
+                    валідацією
+                  </h2>
+
+                  <p>Розшир форму і додай логіку умовної валідації.</p>
+
+                  <h3>Мета завдання</h3>
+                  <p>
+                    Навчитися використовувати optional поля, enum та умовну
+                    перевірку через refine().
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Додати поле "Роль":
+                      <ul>
+                        <li>user</li>
+                        <li>admin</li>
+                      </ul>
+                    </li>
+                    <li>Додати поле "Код доступу"</li>
+                    <li>
+                      Якщо роль = admin, поле "Код доступу" є обовʼязковим
+                    </li>
+                    <li>
+                      Якщо роль = user, поле "Код доступу" не є обовʼязковим
+                    </li>
+                    <li>Додати чекбокс "Приймаю умови"</li>
+                    <li>
+                      Заборонити відправку форми, якщо чекбокс не активований
+                    </li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Select для вибору ролі</li>
+                    <li>Input для коду доступу</li>
+                    <li>Checkbox для підтвердження</li>
+                  </ul>
+
+                  <h3>DOM-результат</h3>
+                  <ul>
+                    <li>Помилка, якщо admin без коду доступу</li>
+                    <li>Помилка, якщо не відмічений чекбокс</li>
+                    <li>Успішна відправка тільки при валідних даних</li>
+                  </ul>
+
+                  <p class="note">💡 Підказка: використай z.enum() для ролі</p>
+
+                  <p class="note">
+                    💡 Підказка: для умовної перевірки зручно використати
+                    refine() або superRefine()
+                  </p>
+
+                  <p class="note">
+                    💡 Підказка: для boolean поля використай z.literal(true),
+                    щоб змусити чекбокс бути обраним
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">
+                    Міні-челендж — Редагування форми (defaultValues + reset)
+                  </h2>
+
+                  <p>Додай можливість редагувати існуючі дані.</p>
+
+                  <h3>Мета завдання</h3>
+                  <p>
+                    Закріпити роботу з defaultValues, reset та програмним
+                    керуванням формою.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>Додати кнопку <strong>"Load demo user"</strong></li>
+                    <li>При натисканні форма заповнюється тестовими даними</li>
+                    <li>Додати кнопку <strong>"Reset form"</strong></li>
+                    <li>Кнопка очищає всі поля</li>
+                  </ul>
+
+                  <h3>DOM-результат</h3>
+                  <ul>
+                    <li>Форма заповнюється автоматично</li>
+                    <li>Після reset всі значення очищаються</li>
+                  </ul>
+
+                  <p class="note">
+                    💡 Підказка: використай reset() з передачею обʼєкта
+                  </p>
+
+                  <p class="note">
+                    💡 Підказка: defaultValues задаються при ініціалізації
+                    useForm
+                  </p>
+                </section>
+
+                <section class="section">
+                  <h2 class="h1">Підсумкове завдання</h2>
+
+                  <p>
+                    Обʼєднай усі частини в один невеликий компонент ProfileForm
+                    та розділи логіку на:
+                  </p>
+
+                  <ul>
+                    <li>Окремий файл schema</li>
+                    <li>Окремий компонент форми</li>
+                    <li>Окремий компонент для відображення результату</li>
+                  </ul>
+
+                  <p>
+                    Це дозволить зрозуміти, як масштабувати форму в реальному
+                    проєкті.
+                  </p>
+
+                  <p class="note">
+                    🎯 Ціль — не зробити ідеально, а зрозуміти: як створюється
+                    schema, як підключається resolver, як відображаються помилки
+                    та як React Hook Form керує станом форми.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a href="https://github.com/Mackedonec/sprint_6" target="_blank" class="link">Рішення</a>
                 </p>
               </div>
             </div>
