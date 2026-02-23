@@ -25,6 +25,9 @@
         <li class="link_item">Sprint13</li>
         <li class="link_item">Sprint14</li>
         <li class="link_item">Sprint15</li>
+        <li class="link_item">Sprint16</li>
+        <li class="link_item">Sprint17</li>
+        <li class="link_item">Sprint18</li>
       </ul>
       <div class="content_box">
         <div class="content_item active">
@@ -3047,7 +3050,12 @@ const schema = z.object({
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="https://github.com/Mackedonec/sprint_6" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_6"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
@@ -3057,17 +3065,729 @@ const schema = z.object({
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">Web Storage в JavaScript та React</h2>
+                  <p>
+                    Web Storage — це механізм збереження даних у браузері
+                    користувача. Дозволяє зберігати інформацію у вигляді пар
+                    ключ:значення.
+                  </p>
+                  <p>
+                    Включає два обʼєкти: <b>localStorage</b> та
+                    <b>sessionStorage</b>.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Різниця між localStorage та sessionStorage</h3>
+
+                  <ul>
+                    <li>
+                      <b>localStorage</b> — зберігає дані навіть після
+                      перезапуску браузера
+                    </li>
+                    <li>
+                      <b>sessionStorage</b> — очищається після закриття вкладки
+                    </li>
+                    <li>
+                      Дані не відправляються на сервер автоматично (на відміну
+                      від cookie)
+                    </li>
+                    <li>Має більший обʼєм збереження, ніж cookie</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Основні методи Web Storage</h3>
+
+                  <pre><code>
+localStorage.setItem("key", "value");   // зберегти
+localStorage.getItem("key");            // отримати
+localStorage.removeItem("key");         // видалити
+localStorage.clear();                   // очистити все
+localStorage.key(0);                    // отримати ключ по індексу
+localStorage.length;                    // кількість записів
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Приклад роботи з localStorage</h3>
+
+                  <pre><code>
+localStorage.setItem("user", "Tom");
+
+console.log(localStorage.getItem("user"));
+// "Tom"
+
+localStorage.setItem("user", "Bob");
+// перезапис значення
+
+localStorage.removeItem("user");
+localStorage.clear();
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Важливо: зберігаються тільки рядки</h3>
+
+                  <pre><code>
+localStorage.setItem("num", 10);
+
+const value = localStorage.getItem("num");
+console.log(typeof value);
+// "string"
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Збереження обʼєктів та масивів (JSON)</h3>
+
+                  <pre><code>
+const user = {
+  name: "Viktor",
+  age: 25
+};
+
+localStorage.setItem("user", JSON.stringify(user));
+
+const savedUser = JSON.parse(
+  localStorage.getItem("user")
+);
+
+console.log(savedUser.name);
+  </code></pre>
+
+                  <p>
+                    Для складних даних обовʼязково використовувати
+                    JSON.stringify та JSON.parse.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Подія storage (синхронізація вкладок)</h3>
+
+                  <pre><code>
+window.addEventListener("storage", function(event) {
+  console.log("Key:", event.key);
+  console.log("New value:", event.newValue);
+});
+  </code></pre>
+
+                  <p>
+                    Подія спрацьовує в інших вкладках браузера, якщо змінився
+                    localStorage.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Приклад використання localStorage в React</h3>
+
+                  <pre><code>
+import { useState, useEffect } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("count");
+    if (saved) {
+      setCount(Number(saved));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("count", count);
+  }, [count]);
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Count: {count}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+  </code></pre>
+
+                  <p>
+                    Дані зберігаються навіть після перезавантаження сторінки.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">WebSocket — реальний час</h2>
+                  <p>
+                    WebSocket — це протокол для двостороннього зʼєднання між
+                    клієнтом і сервером у реальному часі.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Коли використовувати WebSocket</h3>
+
+                  <ul>
+                    <li>Чат</li>
+                    <li>Онлайн-ігри</li>
+                    <li>Трейдинг-платформи</li>
+                    <li>IoT системи</li>
+                    <li>Real-time повідомлення</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Створення WebSocket-зʼєднання</h3>
+
+                  <pre><code>
+const socket = new WebSocket("wss://echo.websocket.org");
+  </code></pre>
+
+                  <p>
+                    ws:// — без шифрування<br />
+                    wss:// — з шифруванням (HTTPS-аналог)
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Основні події WebSocket</h3>
+
+                  <ul>
+                    <li><b>open</b> — зʼєднання встановлено</li>
+                    <li><b>message</b> — отримано повідомлення</li>
+                    <li><b>error</b> — помилка</li>
+                    <li><b>close</b> — зʼєднання закрито</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Повний приклад WebSocket</h3>
+
+                  <pre><code>
+const socket = new WebSocket("wss://echo.websocket.org");
+
+socket.addEventListener("open", function() {
+  console.log("Connected");
+  socket.send("Hello WebSocket!");
+});
+
+socket.addEventListener("message", function(event) {
+  console.log("Server:", event.data);
+});
+
+socket.addEventListener("close", function() {
+  console.log("Disconnected");
+});
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>WebSocket у React (useEffect)</h3>
+
+                  <pre><code>
+import { useEffect } from "react";
+
+function Chat() {
+  useEffect(() => {
+    const socket = new WebSocket("wss://echo.websocket.org");
+
+    socket.addEventListener("open", function() {
+      socket.send("Hello from React");
+    });
+
+    socket.addEventListener("message", function(event) {
+      console.log(event.data);
+    });
+
+    return () =&gt; {
+      socket.close();
+    };
+  }, []);
+
+  return &lt;h2&gt;WebSocket Connected&lt;/h2&gt;;
+}
+  </code></pre>
+
+                  <p>Важливо закривати зʼєднання при демонтажі компонента.</p>
+                </section>
+
+                <section>
+                  <h3>WebSocket vs HTTP</h3>
+
+                  <ul>
+                    <li>HTTP — запит → відповідь</li>
+                    <li>WebSocket — постійне зʼєднання</li>
+                    <li>HTTP підходить для CRUD</li>
+                    <li>WebSocket для real-time</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Підсумок</h3>
+                  <p>
+                    Web Storage використовується для збереження даних у
+                    браузері. WebSocket — для двостороннього звʼязку в реальному
+                    часі.
+                  </p>
+                  <p>
+                    Обидві технології часто використовуються разом у сучасних
+                    React-застосунках.
+                  </p>
+                </section>
+                <section>
+                  <h2 class="h1">Web Workers — фонові обчислення</h2>
+                  <p>
+                    Web Workers дозволяють виконувати складні або довгі операції
+                    в окремому потоці, не блокуючи UI.
+                  </p>
+                  <p>Worker не має доступу до window, document або DOM.</p>
+                </section>
+
+                <section>
+                  <h3>Коли використовувати Web Workers</h3>
+                  <ul>
+                    <li>Обробка великих масивів даних</li>
+                    <li>Шифрування</li>
+                    <li>Парсинг великих JSON</li>
+                    <li>Фільтрація / сортування великих списків</li>
+                    <li>Обробка аудіо/відео</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Базовий приклад Web Worker</h3>
+
+                  <pre><code>
+// index.js (main thread)
+const worker = new Worker("worker.js");
+
+worker.addEventListener("message", function(event) {
+  console.log("Main <- Worker:", event.data);
+});
+
+worker.postMessage("Hello Worker");
+  </code></pre>
+
+                  <pre><code>
+// worker.js
+addEventListener("message", function(event) {
+  postMessage("Received: " + event.data);
+});
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Зупинка Worker</h3>
+
+                  <pre><code>
+// з головного потоку
+worker.terminate();
+
+// всередині worker
+close();
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Просунутий приклад: Реальний чат (React)</h2>
+                  <p>Архітектура:</p>
+                  <ul>
+                    <li>WebSocket — реальний час</li>
+                    <li>localStorage — кеш історії</li>
+                    <li>useEffect — управління життєвим циклом</li>
+                    <li>cleanup — закриття зʼєднання</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>useChat Hook (production підхід)</h3>
+
+                  <pre><code>
+import { useEffect, useRef, useState } from "react";
+
+export function useChat(url) {
+  const socketRef = useRef(null);
+  const [messages, setMessages] = useState(() => {
+    const saved = localStorage.getItem("chat_history");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    const socket = new WebSocket(url);
+    socketRef.current = socket;
+
+    socket.addEventListener("message", function(event) {
+      setMessages(prev => {
+        const updated = [...prev, event.data];
+        localStorage.setItem(
+          "chat_history",
+          JSON.stringify(updated)
+        );
+        return updated;
+      });
+    });
+
+    return () => {
+      socket.close();
+    };
+  }, [url]);
+
+  const sendMessage = function(message) {
+    if (socketRef.current?.readyState === 1) {
+      socketRef.current.send(message);
+    }
+  };
+
+  return { messages, sendMessage };
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>Chat Component</h3>
+
+                  <pre><code>
+import { useState } from "react";
+import { useChat } from "./useChat";
+
+function Chat() {
+  const { messages, sendMessage } =
+    useChat("wss://echo.websocket.org");
+
+  const [input, setInput] = useState("");
+
+  const handleSend = function() {
+    sendMessage(input);
+    setInput("");
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Chat&lt;/h2&gt;
+
+      &lt;ul&gt;
+        {messages.map((msg, index) =&gt; (
+          &lt;li key={index}&gt;{msg}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+
+      &lt;input
+        value={input}
+        onChange={(e) =&gt; setInput(e.target.value)}
+      /&gt;
+
+      &lt;button onClick={handleSend}&gt;
+        Send
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Просунутий приклад: Web Worker у React</h2>
+                </section>
+
+                <section>
+                  <h3>heavyWorker.js</h3>
+
+                  <pre><code>
+addEventListener("message", function(event) {
+  const numbers = event.data;
+
+  const result = numbers.reduce(function(acc, num) {
+    return acc + num;
+  }, 0);
+
+  postMessage(result);
+});
+  </code></pre>
+                </section>
+
+                <section>
+                  <h3>React-компонент з Worker</h3>
+
+                  <pre><code>
+import { useEffect, useRef, useState } from "react";
+
+function HeavyCalculation() {
+  const workerRef = useRef(null);
+  const [result, setResult] = useState(null);
+
+  useEffect(() => {
+    workerRef.current = new Worker(
+      new URL("./heavyWorker.js", import.meta.url)
+    );
+
+    workerRef.current.addEventListener("message", function(event) {
+      setResult(event.data);
+    });
+
+    return () => {
+      workerRef.current.terminate();
+    };
+  }, []);
+
+  const handleCalculate = function() {
+    const bigArray = Array.from(
+      { length: 1000000 },
+      function(_, i) {
+        return i;
+      }
+    );
+
+    workerRef.current.postMessage(bigArray);
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={handleCalculate}&gt;
+        Calculate
+      &lt;/button&gt;
+
+      &lt;p&gt;Result: {result}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+  </code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Архітектурні рекомендації</h2>
+
+                  <ul>
+                    <li>WebSocket тримати в custom hook</li>
+                    <li>localStorage використовувати як кеш</li>
+                    <li>Worker — тільки для важких задач</li>
+                    <li>Завжди закривати зʼєднання в cleanup</li>
+                    <li>Не зберігати чутливі дані в localStorage</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Типові помилки</h2>
+
+                  <ul>
+                    <li>Не використовують JSON.stringify</li>
+                    <li>Не закривають WebSocket</li>
+                    <li>Створюють Worker без сервера</li>
+                    <li>Не роблять terminate()</li>
+                    <li>
+                      Зберігають токени в localStorage без розуміння ризиків
+                    </li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Повна картина</h2>
+                  <p>Web Storage — кеш та збереження стану.</p>
+                  <p>WebSocket — real-time комунікація.</p>
+                  <p>Web Workers — фонові обчислення.</p>
+                  <p>Разом вони формують основу складних SPA застосунків.</p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section class="section">
+                  <h2 class="h1">
+                    Комплексне практичне завдання — Real-Time Analytics App
+                  </h2>
+
+                  <p>Створи SPA-додаток, який поєднує:</p>
+
+                  <ul>
+                    <li>Персистентний стан (localStorage)</li>
+                    <li>Real-time комунікацію (WebSocket)</li>
+                    <li>Фонові обчислення (Web Worker)</li>
+                  </ul>
+
+                  <p>
+                    Завдання складається з трьох частин, які логічно повʼязані
+                    між собою.
+                  </p>
+                </section>
+                <section class="section">
+                  <h2 class="h1">
+                    Частина 1 — Локальний менеджер стану (Web Storage)
+                  </h2>
+
+                  <p>
+                    Реалізуй систему керування налаштуваннями користувача з
+                    автоматичною синхронізацією між вкладками.
+                  </p>
+
+                  <h3>Мета</h3>
+                  <p>
+                    Закріпити:
+                    <strong>localStorage</strong>, <strong>JSON</strong>, подію
+                    <strong>storage</strong>, часткове оновлення стану.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>
+                      Зберігати обʼєкт settings (імʼя, тема, мова,
+                      автооновлення)
+                    </li>
+                    <li>Оновлювати тільки змінене поле (partial update)</li>
+                    <li>
+                      Синхронізувати зміни між вкладками через storage event
+                    </li>
+                    <li>Відновлювати стан при reload</li>
+                  </ul>
+
+                  <h3>Додаткові умови</h3>
+                  <ul>
+                    <li>Якщо localStorage пошкоджений — обробити помилку</li>
+                    <li>Не допускати збереження порожнього імені</li>
+                    <li>Показувати статус "Saved"</li>
+                  </ul>
+
+                  <h3>UI</h3>
+                  <ul>
+                    <li>Input (імʼя)</li>
+                    <li>Select (тема)</li>
+                    <li>Checkbox (автооновлення)</li>
+                    <li>Статус збереження</li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено зберігати кожне натискання клавіші —
+                    використовуй debounce через setTimeout
+                  </p>
+                </section>
+                <section class="section">
+                  <h2 class="h1">
+                    Частина 2 — Система повідомлень у реальному часі
+                  </h2>
+
+                  <p>
+                    Реалізуй центр сповіщень з автоматичним перепідключенням.
+                  </p>
+
+                  <h3>Мета</h3>
+                  <p>
+                    Закріпити:
+                    <strong>WebSocket</strong>, управління станом зʼєднання,
+                    reconnect logic, буферизацію повідомлень.
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>Кнопка Connect / Disconnect</li>
+                    <li>
+                      Статус зʼєднання (Connecting / Connected / Disconnected)
+                    </li>
+                    <li>Черга повідомлень якщо зʼєднання закрите</li>
+                    <li>Автоматичне перепідключення через 3 секунди</li>
+                    <li>Збереження історії повідомлень у localStorage</li>
+                  </ul>
+
+                  <h3>Додатково</h3>
+                  <ul>
+                    <li>Обмежити історію 50 останніми повідомленнями</li>
+                    <li>Додати timestamp до кожного повідомлення</li>
+                    <li>Обробити подію error</li>
+                  </ul>
+
+                  <h3>Логіка</h3>
+                  <ul>
+                    <li>При reconnect не втрачати чергу</li>
+                    <li>Не створювати кілька WebSocket одночасно</li>
+                  </ul>
+
+                  <p class="note">
+                    💡 Це вже наближено до production-поведінки
+                  </p>
+                </section>
+                <section class="section">
+                  <h2 class="h1">
+                    Частина 3 — Аналітика великих даних (Web Worker)
+                  </h2>
+
+                  <p>Реалізуй модуль аналітики, який:</p>
+
+                  <ul>
+                    <li>
+                      Генерує великий масив обʼєктів (наприклад, транзакції)
+                    </li>
+                    <li>Передає їх у Worker</li>
+                    <li>Worker рахує:</li>
+                    <ul>
+                      <li>загальну суму</li>
+                      <li>середнє значення</li>
+                      <li>максимум</li>
+                      <li>кількість операцій</li>
+                    </ul>
+                  </ul>
+
+                  <h3>Мета</h3>
+                  <p>
+                    Закріпити:
+                    <strong>postMessage</strong>, двосторонню комунікацію, error
+                    handling, terminate().
+                  </p>
+
+                  <h3>Функціональні вимоги</h3>
+                  <ul>
+                    <li>Показати статус "Processing..."</li>
+                    <li>Блокувати кнопку під час обробки</li>
+                    <li>Обробити помилки Worker</li>
+                    <li>Знищувати Worker після завершення</li>
+                  </ul>
+
+                  <h3>Додаткове ускладнення</h3>
+                  <ul>
+                    <li>Передавати масив частинами (batch processing)</li>
+                    <li>Показувати прогрес у відсотках</li>
+                  </ul>
+
+                  <p class="note">
+                    ❗ Заборонено виконувати обчислення у головному потоці
+                  </p>
+                </section>
+                <section class="section">
+                  <h2 class="h1">Очікуваний результат</h2>
+
+                  <ul>
+                    <li>Стабільний стан із синхронізацією вкладок</li>
+                    <li>Real-time система з reconnect логікою</li>
+                    <li>Фонова аналітика без блокування UI</li>
+                  </ul>
+
+                  <p>Це вже повноцінна модель архітектури сучасного SPA.</p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_7_1"
+                    target="_blank"
+                    class="link"
+                    >Рішення 1</a
+                  >
+                </p>
+                <p>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_7_2"
+                    target="_blank"
+                    class="link"
+                    >Рішення 2</a
+                  >
+                </p>
+                <p>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_7_3"
+                    target="_blank"
+                    class="link"
+                    >Рішення 3</a
+                  >
                 </p>
               </div>
             </div>
@@ -3128,6 +3848,66 @@ const schema = z.object({
               <div class="accordion-content">
                 <p>
                   <a href="#" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content_item">
+          <div class="accordion">
+            <div class="accordion-item active">
+              <div class="accordion-header">Матеріал</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Завдання</div>
+              <div class="accordion-content"></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header">Рішення</div>
+              <div class="accordion-content">
+                <p>
+                  <a href="#" target="_blank" class="link">Рішення</a>
                 </p>
               </div>
             </div>

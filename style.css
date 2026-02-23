@@ -38,12 +38,12 @@ body {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 5px;
   margin-bottom: 20px;
 }
 
 .link_item {
-  padding: 10px 20px;
+  padding: 10px 15px;
   background-color: var(--primary-color);
   color: var(--text-color);
   border-radius: 15px 5px 5px 5px;
@@ -199,7 +199,7 @@ li {
   }
 
   .link_item {
-    padding: 8px 16px;
+    padding: 8px 12px;
   }
 
   h1 {
@@ -250,7 +250,7 @@ li {
 
   .link_item {
     flex: 0 0 auto;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-size: 13px;
   }
 
