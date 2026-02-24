@@ -3797,18 +3797,622 @@ function HeavyCalculation() {
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">
+                    Інструменти React-проєкту (npm, Webpack, ESLint)
+                  </h2>
+                  <p>
+                    Будь-який сучасний React-проєкт будується не лише на React,
+                    а й на інструментах екосистеми Node.js.
+                  </p>
+                  <p>Основні інструменти:</p>
+                  <ul>
+                    <li>npm — менеджер пакетів</li>
+                    <li>Webpack — збірник модулів</li>
+                    <li>ESLint — аналізатор коду</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>npm — менеджер пакетів</h3>
+                  <p>
+                    npm встановлюється разом з Node.js та використовується для
+                    встановлення залежностей.
+                  </p>
+
+                  <h4>Ініціалізація проєкту</h4>
+                  <pre><code>npm init -y</code></pre>
+
+                  <p>
+                    Після цього створюється файл <strong>package.json</strong>.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>package.json</h3>
+
+                  <p>Головний файл конфігурації проєкту.</p>
+
+                  <pre><code>{
+  "name": "my-react-app",
+  "version": "1.0.0",
+  "description": "Навчальний React проєкт",
+  "scripts": {
+    "start": "webpack serve",
+    "build": "webpack --mode production",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "webpack": "^5.0.0",
+    "eslint": "^8.0.0"
+  }
+}</code></pre>
+
+                  <h4>Основні поля:</h4>
+                  <ul>
+                    <li><strong>name</strong> — назва проєкту</li>
+                    <li><strong>version</strong> — версія (SemVer)</li>
+                    <li><strong>scripts</strong> — команди запуску</li>
+                    <li>
+                      <strong>dependencies</strong> — продакшен залежності
+                    </li>
+                    <li>
+                      <strong>devDependencies</strong> — залежності для розробки
+                    </li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Встановлення пакетів</h3>
+
+                  <pre><code>npm install react
+npm install webpack --save-dev
+npm install -g eslint</code></pre>
+
+                  <h4>Корисні прапори:</h4>
+                  <ul>
+                    <li>-D — devDependencies</li>
+                    <li>-g — глобальна установка</li>
+                    <li>-E — точна версія</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Semantic Versioning (SemVer)</h3>
+
+                  <p>Формат версії: MAJOR.MINOR.PATCH</p>
+
+                  <ul>
+                    <li>1.0.0 → перший реліз</li>
+                    <li>1.1.0 → новий функціонал</li>
+                    <li>1.1.1 → виправлення помилки</li>
+                  </ul>
+
+                  <p>Позначення:</p>
+                  <ul>
+                    <li>^1.2.3 → дозволені minor і patch оновлення</li>
+                    <li>~1.2.3 → лише patch</li>
+                    <li>* → будь-яка версія</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Webpack — модульний збірник</h2>
+
+                  <p>
+                    Webpack — це статичний збірник модулів. Він будує dependency
+                    graph і створює фінальний bundle.
+                  </p>
+
+                  <h3>Стандартна структура</h3>
+
+                  <pre><code>src/
+  index.js
+
+dist/
+  main.js</code></pre>
+
+                  <p>
+                    За замовчуванням Webpack бере
+                    <strong>src/index.js</strong> як entry point і створює
+                    <strong>dist/main.js</strong>.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>webpack.config.js</h3>
+
+                  <pre><code>const path = require("path");
+
+module.exports = {
+  entry: "./src/index.js",
+  output: {
+    filename: "main.js",
+    path: path.resolve(__dirname, "dist")
+  },
+  mode: "development"
+};</code></pre>
+
+                  <p>
+                    Entry — вхідна точка. Output — фінальний bundle. Mode —
+                    development або production.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 class="h1">ESLint — контроль якості коду</h2>
+
+                  <p>
+                    ESLint аналізує код і знаходить помилки або порушення стилю.
+                  </p>
+
+                  <h3>Ініціалізація</h3>
+
+                  <pre><code>npm install eslint --save-dev
+npx eslint --init</code></pre>
+
+                  <h3>.eslintrc.json</h3>
+
+                  <pre><code>{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": ["eslint:recommended"],
+  "rules": {
+    "semi": ["error", "always"],
+    "eqeqeq": "error"
+  }
+}</code></pre>
+
+                  <p>ESLint допомагає уникнути помилок типу:</p>
+
+                  <pre><code>// Погано
+if (a == 5)
+
+// Добре
+if (a === 5)</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Next.js — що це таке?</h2>
+
+                  <p>
+                    Next.js — це фреймворк поверх React, який додає серверний
+                    рендеринг, маршрутизацію та оптимізації.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Основні особливості Next.js</h3>
+
+                  <ul>
+                    <li>File-based routing</li>
+                    <li>Server Side Rendering (SSR)</li>
+                    <li>Static Site Generation (SSG)</li>
+                    <li>API routes</li>
+                    <li>Автоматичний code splitting</li>
+                    <li>Оптимізація зображень</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Структура Next.js</h3>
+
+                  <pre><code>app/
+  page.js
+  layout.js
+
+pages/
+  index.js
+  about.js
+
+public/</code></pre>
+
+                  <p>
+                    Файл <strong>pages/about.js</strong> автоматично стає
+                    маршрутом /about.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>SSR приклад</h3>
+
+                  <pre><code>export async function getServerSideProps() {
+  const res = await fetch("https://api.example.com/data");
+  const data = await res.json();
+
+  return {
+    props: { data }
+  };
+}
+
+export default function Page({ data }) {
+  return &lt;div&gt;{data.title}&lt;/div&gt;;
+}</code></pre>
+
+                  <p>Дані отримуються на сервері перед рендером.</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">React vs Next.js</h2>
+
+                  <h3>Звичайний React (CRA / Vite)</h3>
+                  <ul>
+                    <li>Тільки клієнтський рендеринг</li>
+                    <li>Потрібен React Router</li>
+                    <li>SEO гірший</li>
+                    <li>Потрібна окрема серверна частина</li>
+                  </ul>
+
+                  <h3>Next.js</h3>
+                  <ul>
+                    <li>SSR + SSG</li>
+                    <li>Вбудований роутинг</li>
+                    <li>Кращий SEO</li>
+                    <li>API всередині проєкту</li>
+                    <li>Краща оптимізація продуктивності</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Коли обирати Next.js?</h2>
+
+                  <ul>
+                    <li>SEO важливий (блоги, магазини)</li>
+                    <li>Потрібен серверний рендеринг</li>
+                    <li>Потрібні API routes</li>
+                  </ul>
+
+                  <h2 class="h1">Коли достатньо React?</h2>
+
+                  <ul>
+                    <li>SPA панель адміністратора</li>
+                    <li>Внутрішні системи</li>
+                    <li>Проєкти без вимог до SEO</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Підсумкова шпаргалка</h2>
+
+                  <ul>
+                    <li>npm — керує залежностями</li>
+                    <li>package.json — серце проєкту</li>
+                    <li>Webpack — створює bundle</li>
+                    <li>ESLint — слідкує за якістю</li>
+                    <li>Next.js — React + серверні можливості</li>
+                  </ul>
+
+                  <p>
+                    Розуміння цих інструментів формує фундамент професійної
+                    React-розробки.
+                  </p>
+                </section>
+                <section>
+                  <h2 class="h1">Next.js 14+ — Повний глибокий розбір</h2>
+
+                  <p>
+                    Next.js — це production-ready React framework, який додає
+                    серверний рендеринг, file-based routing, оптимізації
+                    продуктивності та серверні можливості.
+                  </p>
+
+                  <p>
+                    Починаючи з версії 13+, зʼявився App Router та React Server
+                    Components. У версії 14 — стабілізація та покращення
+                    продуктивності.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Головна відмінність React vs Next.js</h3>
+
+                  <h4>Звичайний React (Vite / CRA)</h4>
+                  <ul>
+                    <li>CSR (Client Side Rendering)</li>
+                    <li>React Router</li>
+                    <li>Окремий backend</li>
+                    <li>SEO слабший</li>
+                    <li>Один bundle</li>
+                  </ul>
+
+                  <h4>Next.js</h4>
+                  <ul>
+                    <li>SSR, SSG, ISR</li>
+                    <li>File-based routing</li>
+                    <li>API Routes</li>
+                    <li>Streaming</li>
+                    <li>Server Components</li>
+                    <li>Automatic code splitting</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Рендеринг у Next.js</h2>
+                </section>
+
+                <section>
+                  <h3>1. CSR — Client Side Rendering</h3>
+
+                  <p>
+                    Весь рендер відбувається в браузері після завантаження JS.
+                  </p>
+
+                  <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Page() {
+  const [data, setData] = useState(null);
+
+  useEffect(function () {
+    fetch("/api/data")
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (json) {
+        setData(json);
+      });
+  }, []);
+
+  return &lt;div&gt;{data ? data.title : "Loading..."}&lt;/div&gt;;
+}</code></pre>
+                </section>
+
+                <section>
+                  <h3>2. SSR — Server Side Rendering</h3>
+
+                  <p>Дані отримуються на сервері при кожному запиті.</p>
+
+                  <pre><code>export async function getServerSideProps() {
+  const res = await fetch("https://api.example.com/posts");
+  const data = await res.json();
+
+  return {
+    props: { data }
+  };
+}</code></pre>
+
+                  <p>
+                    Перевага: завжди актуальні дані. Недолік: більший час
+                    відповіді.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>3. SSG — Static Site Generation</h3>
+
+                  <pre><code>export async function getStaticProps() {
+  const res = await fetch("https://api.example.com/posts");
+  const data = await res.json();
+
+  return {
+    props: { data }
+  };
+}</code></pre>
+
+                  <p>Сторінка генерується під час build.</p>
+                </section>
+
+                <section>
+                  <h3>4. ISR — Incremental Static Regeneration</h3>
+
+                  <pre><code>export async function getStaticProps() {
+  const res = await fetch("https://api.example.com/posts");
+  const data = await res.json();
+
+  return {
+    props: { data },
+    revalidate: 60
+  };
+}</code></pre>
+
+                  <p>Сторінка буде оновлюватися кожні 60 секунд.</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">App Router (Next 13+)</h2>
+
+                  <pre><code>app/
+  layout.js
+  page.js
+  dashboard/
+    page.js</code></pre>
+
+                  <p>Кожна папка = сегмент маршруту.</p>
+
+                  <p>app/dashboard/page.js → /dashboard</p>
+                </section>
+
+                <section>
+                  <h3>layout.js</h3>
+
+                  <pre><code>export default function RootLayout({ children }) {
+  return (
+    &lt;html&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+
+                  <p>Layout зберігається між переходами сторінок.</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Server Components</h2>
+
+                  <p>За замовчуванням компоненти в app/ — серверні.</p>
+
+                  <pre><code>export default async function Page() {
+  const res = await fetch("https://api.example.com/posts");
+  const data = await res.json();
+
+  return &lt;div&gt;{data.length}&lt;/div&gt;;
+}</code></pre>
+
+                  <p>Вони не потрапляють у клієнтський bundle.</p>
+                </section>
+
+                <section>
+                  <h3>Client Component</h3>
+
+                  <pre><code>"use client";
+
+import { useState } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+      {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">API Routes</h2>
+
+                  <pre><code>app/api/users/route.js
+
+export async function GET() {
+  return new Response(JSON.stringify({ name: "John" }), {
+    status: 200
+  });
+}</code></pre>
+
+                  <p>Це дозволяє створювати backend всередині Next.js.</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Middleware</h2>
+
+                  <pre><code>middleware.js
+
+import { NextResponse } from "next/server";
+
+export function middleware(request) {
+  if (!request.cookies.get("token")) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+}</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Оптимізація продуктивності</h2>
+
+                  <ul>
+                    <li>Automatic code splitting</li>
+                    <li>Streaming</li>
+                    <li>Image optimization</li>
+                    <li>Edge Runtime</li>
+                    <li>Partial rendering</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Streaming</h2>
+
+                  <pre><code>import { Suspense } from "react";
+
+export default function Page() {
+  return (
+    &lt;div&gt;
+      &lt;Suspense fallback="Loading..."&gt;
+        &lt;Posts /&gt;
+      &lt;/Suspense&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Edge Runtime</h2>
+
+                  <p>Виконання коду ближче до користувача (CDN edge nodes).</p>
+                </section>
+
+                <section>
+                  <h2 class="h1">Повне порівняння: React vs Next.js</h2>
+
+                  <h3>Архітектура</h3>
+                  <ul>
+                    <li>React → бібліотека UI</li>
+                    <li>Next.js → fullstack framework</li>
+                  </ul>
+
+                  <h3>Роутинг</h3>
+                  <ul>
+                    <li>React → React Router</li>
+                    <li>Next → file system routing</li>
+                  </ul>
+
+                  <h3>SEO</h3>
+                  <ul>
+                    <li>React → гірше</li>
+                    <li>Next → краще через SSR</li>
+                  </ul>
+
+                  <h3>Backend</h3>
+                  <ul>
+                    <li>React → окремий сервер</li>
+                    <li>Next → API routes</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Коли використовувати Next.js?</h2>
+
+                  <ul>
+                    <li>E-commerce</li>
+                    <li>Маркетингові сайти</li>
+                    <li>Блоги</li>
+                    <li>SaaS платформи</li>
+                    <li>Проєкти з SEO</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Архітектурні рекомендації</h2>
+
+                  <ul>
+                    <li>Максимально використовувати Server Components</li>
+                    <li>Client components тільки для інтерактивності</li>
+                    <li>Не робити зайвий fetch у client</li>
+                    <li>Використовувати ISR для контенту</li>
+                    <li>Не зберігати токени в localStorage</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Фінальна картина</h2>
+
+                  <p>
+                    React — це UI engine. Next.js — це повноцінна платформа для
+                    production.
+                  </p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section class="section">
+                  <h2 class="h1">"Пощупати" npm, Webpack, ESLint та Next.js</h2>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
-                <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
-                </p>
+                <p>Сьогодні тут пусто</p>
               </div>
             </div>
           </div>
