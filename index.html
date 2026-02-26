@@ -4421,17 +4421,399 @@ export default function Page() {
           <div class="accordion">
             <div class="accordion-item active">
               <div class="accordion-header">Матеріал</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">
+                    Node.js — що повинен знати Front-end розробник
+                  </h2>
+                  <p>
+                    Node.js — це середовище виконання JavaScript поза браузером.
+                    Воно дозволяє запускати JS на сервері.
+                  </p>
+                  <p>
+                    Node.js побудований на рушії V8 (Chrome) і використовує
+                    неблокуючу асинхронну модель (event loop).
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Основні речі, які треба розуміти</h3>
+                  <ul>
+                    <li>CommonJS (require/module.exports)</li>
+                    <li>ES Modules (import/export)</li>
+                    <li>package.json</li>
+                    <li>npm або yarn</li>
+                    <li>process.env</li>
+                    <li>Асинхронність (Promise, async/await)</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Базовий приклад Node.js</h3>
+                  <pre><code>// index.js
+
+console.log("Hello from Node");
+
+const sum = (a, b) => {
+  return a + b;
+};
+
+console.log(sum(2, 3));</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">
+                    Express — мінімальний backend для фронтендера
+                  </h2>
+                  <p>
+                    Express — це легкий web-фреймворк для Node.js. Його часто
+                    використовують для створення API.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Встановлення</h3>
+                  <pre><code>npm init -y
+npm install express</code></pre>
+                </section>
+
+                <section>
+                  <h3>Базовий сервер</h3>
+                  <pre><code>// server.js
+
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/", function(req, res) {
+  res.send("API is running");
+});
+
+app.get("/users", function(req, res) {
+  res.json([{ id: 1, name: "John" }]);
+});
+
+app.post("/users", function(req, res) {
+  const newUser = req.body;
+  res.status(201).json(newUser);
+});
+
+app.listen(5000, function() {
+  console.log("Server started on port 5000");
+});</code></pre>
+                </section>
+
+                <section>
+                  <h3>Що важливо знати фронтендеру</h3>
+                  <ul>
+                    <li>HTTP методи (GET, POST, PUT, DELETE)</li>
+                    <li>Статус-коди (200, 201, 400, 401, 404, 500)</li>
+                    <li>JSON як формат передачі даних</li>
+                    <li>CORS</li>
+                    <li>Middleware</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Axios — повний гайд</h2>
+                  <p>Axios — це HTTP клієнт для браузера та Node.js.</p>
+                </section>
+
+                <section>
+                  <h3>Встановлення</h3>
+                  <pre><code>npm install axios</code></pre>
+                </section>
+
+                <section>
+                  <h3>Базовий GET</h3>
+                  <pre><code>import axios from "axios";
+
+axios.get("https://jsonplaceholder.typicode.com/posts")
+  .then(function(response) {
+    console.log(response.data);
+  })
+  .catch(function(error) {
+    console.error(error);
+  });</code></pre>
+                </section>
+
+                <section>
+                  <h3>GET з async/await</h3>
+                  <pre><code>import axios from "axios";
+
+async function fetchPosts() {
+  try {
+    const response = await axios.get(
+      "https://jsonplaceholder.typicode.com/posts"
+    );
+    console.log(response.data);
+  } catch (error) {
+    console.error(error);
+  }
+}</code></pre>
+                </section>
+
+                <section>
+                  <h3>POST запит</h3>
+                  <pre><code>axios.post("https://jsonplaceholder.typicode.com/posts", {
+  title: "New post",
+  body: "Content",
+  userId: 1
+})
+.then(function(response) {
+  console.log(response.data);
+});</code></pre>
+                </section>
+
+                <section>
+                  <h3>PUT та DELETE</h3>
+                  <pre><code>axios.put("/posts/1", {
+  title: "Updated"
+});
+
+axios.delete("/posts/1");</code></pre>
+                </section>
+
+                <section>
+                  <h3>Конфігурація запиту</h3>
+                  <pre><code>axios({
+  method: "get",
+  url: "/posts",
+  baseURL: "https://jsonplaceholder.typicode.com",
+  headers: {
+    Authorization: "Bearer token"
+  },
+  params: {
+    userId: 1
+  }
+});</code></pre>
+                </section>
+
+                <section>
+                  <h3>Створення інстансу</h3>
+                  <pre><code>import axios from "axios";
+
+const api = axios.create({
+  baseURL: "https://api.example.com",
+  timeout: 5000,
+  headers: {
+    "Content-Type": "application/json"
+  }
+});
+
+api.get("/users");</code></pre>
+                </section>
+
+                <section>
+                  <h3>Інтерсептори</h3>
+                  <pre><code>api.interceptors.request.use(function(config) {
+  const token = localStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = "Bearer " + token;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  function(response) {
+    return response;
+  },
+  function(error) {
+    if (error.response.status === 401) {
+      console.log("Unauthorized");
+    }
+    return Promise.reject(error);
+  }
+);</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Axios + Next.js (App Router)</h2>
+                </section>
+
+                <section>
+                  <h3>Структура проекту</h3>
+                  <ul>
+                    <li>app/</li>
+                    <li>lib/axios.js</li>
+                    <li>services/api.js</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Створення axios інстансу</h3>
+                  <pre><code>// lib/axios.js
+
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL
+});</code></pre>
+                </section>
+
+                <section>
+                  <h3>Створення сервісу</h3>
+                  <pre><code>// services/userService.js
+
+import { api } from "../lib/axios";
+
+export async function getUsers() {
+  const response = await api.get("/users");
+  return response.data;
+}</code></pre>
+                </section>
+
+                <section>
+                  <h3>Використання в Server Component</h3>
+                  <pre><code>// app/users/page.js
+
+import { getUsers } from "@/services/userService";
+
+export default async function UsersPage() {
+  const users = await getUsers();
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Users&lt;/h1&gt;
+      &lt;ul&gt;
+        {users.map(function(user) {
+          return &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;;
+        })}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                </section>
+
+                <section>
+                  <h3>Використання в Client Component</h3>
+                  <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+import { getUsers } from "@/services/userService";
+
+export default function UsersClient() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(function() {
+    async function load() {
+      const data = await getUsers();
+      setUsers(data);
+    }
+
+    load();
+  }, []);
+
+  return (
+    &lt;div&gt;
+      &lt;ul&gt;
+        {users.map(function(user) {
+          return &lt;li key={user.id}&gt;{user.name}&lt;/li&gt;;
+        })}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                </section>
+
+                <section>
+                  <h2 class="h1">Типові помилки з Axios</h2>
+                  <ul>
+                    <li>Не обробляють try/catch</li>
+                    <li>Зберігають токен без перевірки</li>
+                    <li>Не використовують інстанс</li>
+                    <li>Дублюють baseURL</li>
+                    <li>Не розділяють логіку в services</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 class="h1">Повна картина для фронтендера</h2>
+                  <p>Node.js — середовище виконання.</p>
+                  <p>Express — створення API.</p>
+                  <p>Axios — HTTP клієнт.</p>
+                  <p>Next.js — інтеграція клієнтських і серверних запитів.</p>
+                  <p>Разом вони формують повноцінну fullstack архітектуру.</p>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Завдання</div>
-              <div class="accordion-content"></div>
+              <div class="accordion-content">
+                <section>
+                  <h2 class="h1">
+                    Практичне завдання: Робота з Axios та Next.js
+                    (JSONPlaceholder)
+                  </h2>
+
+                  <p>
+                    Мета — реалізувати універсальний data-fetching механізм для
+                    різних типів ресурсів, використовуючи axios у Next.js
+                    застосунку.
+                  </p>
+                </section>
+
+                <section>
+                  <h3>Вимоги до завдання</h3>
+
+                  <ul>
+                    <li>Використати axios для HTTP-запитів</li>
+                    <li>Створити окремий сервісний файл</li>
+                    <li>
+                      Підтримати кілька типів ресурсів (users, posts, comments,
+                      albums, photos)
+                    </li>
+                    <li>Реалізувати перемикання між типами</li>
+                    <li>Реалізувати навігацію Prev / Next</li>
+                    <li>Заблокувати кнопку Next, якщо ресурс не існує</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Архітектурні вимоги</h3>
+
+                  <ul>
+                    <li>UI не повинен містити логіку fetch</li>
+                    <li>Fetch повинен бути винесений у services/</li>
+                    <li>
+                      Компонент має працювати універсально для різних структур
+                      даних
+                    </li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h3>Базова структура сервісу</h3>
+
+                  <pre><code>import axios from "axios";
+
+const baseUrl = "https://jsonplaceholder.typicode.com";
+
+export async function getData(id, type) {
+  try {
+    const response = await axios.get(
+      `${baseUrl}/${type}/${id}`
+    );
+
+    return response.data;
+  } catch (error) {
+    return null;
+  }
+}</code></pre>
+                </section>
+              </div>
             </div>
             <div class="accordion-item">
               <div class="accordion-header">Рішення</div>
               <div class="accordion-content">
                 <p>
-                  <a href="#" target="_blank" class="link">Рішення</a>
+                  <a
+                    href="https://github.com/Mackedonec/sprint_9"
+                    target="_blank"
+                    class="link"
+                    >Рішення</a
+                  >
                 </p>
               </div>
             </div>
